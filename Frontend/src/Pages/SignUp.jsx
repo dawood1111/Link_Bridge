@@ -14,7 +14,7 @@ function SignUp() {
     console.log("submitting:", values);
     const DispatchData = await Dispatch(FetchData(values));
     if (FetchData.fulfilled.match(DispatchData)) {
-      if (values.role == "Company") {
+      if (values.role === "Company") {
         Navigate("/CompanySetUp");
       } else {
         Navigate("/MainPage/HomePage");
@@ -188,7 +188,7 @@ function SignUp() {
             value={values.phoneNumber}
             onChange={handleChange}
             onBlur={handleBlur}
-            className="w-[410px]  shadow-sm border-nonepl-2 pt-2 pb-2  rounded  bg-gray-100 "
+            className="w-[410px]  shadow-sm border-none pl-2 pt-2 pb-2  rounded  bg-gray-100 "
           />
           <div>
             {touched.phoneNumber && errors.phoneNumber && (

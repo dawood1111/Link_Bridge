@@ -146,7 +146,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowReactApp",
         policy =>
         {
-            policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "http://localhost:73")
+            policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "http://localhost:73", "https://linkbridge123.netlify.app")
                   .AllowAnyHeader()
                   .AllowAnyMethod()
                   .AllowCredentials()
@@ -182,6 +182,7 @@ app.Use(async (context, next) =>
 });
 app.UseStaticFiles();
 app.UseCookiePolicy();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseDefaultFiles();
