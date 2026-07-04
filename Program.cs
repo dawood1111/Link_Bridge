@@ -146,7 +146,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowReactApp",
         policy =>
         {
-            policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "http://localhost:73", "https://linkbridge123.netlify.app")
+            policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "http://localhost:73", "https://linkbridge123.netlify.app", "https://linkbridge01.runasp.net")
                   .AllowAnyHeader()
                   .AllowAnyMethod()
                   .AllowCredentials()
@@ -164,15 +164,29 @@ if (!Directory.Exists(webRootPath))
     Directory.CreateDirectory(webRootPath);
 }
 
-
-if (app.Environment.IsDevelopment())
+// FIX 1: Enable Swagger in Production so you can access it on runasp.net
+// You can keep the environment check if you want, but removing it makes testing live APIs much easier.
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Demo API V1");
+});
+
+// Redirect the root URL (/) directly to Swagger so you don't see a 404 page
+app.MapGet("/", async context =>
+{
+    context.Response.Redirect("/swagger");
+    await Task.CompletedTask;
+});
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+// FIX 2: Explicitly add Routing middleware before CORS and Auth
+app.UseRouting();
+
 app.UseCors("AllowReactApp");
+
 app.Use(async (context, next) =>
 {
     context.Response.Headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
@@ -180,11 +194,11 @@ app.Use(async (context, next) =>
     context.Response.Headers["Expires"] = "0";
     await next();
 });
-app.UseStaticFiles();
-app.UseCookiePolicy();
 
+app.UseCookiePolicy();
 app.UseAuthentication();
 app.UseAuthorization();
+
 app.UseDefaultFiles();
 app.MapControllers();
 

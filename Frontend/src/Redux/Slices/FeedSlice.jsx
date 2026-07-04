@@ -5,7 +5,7 @@ export const GetData = createAsyncThunk("GetData", async () => {
   try {
     // await new Promise((resolve) => setTimeout(resolve, 3000));
     const Response = await fetch(
-      "http://localhost:5194/api/Projects/GetProjects",
+        "http://linkbridge01.runasp.net/api/Projects/GetProjects",
       {
         method: "GET",
         headers: {
@@ -16,12 +16,12 @@ export const GetData = createAsyncThunk("GetData", async () => {
     );
 
     if (!Response.ok) {
-      return rejectedWithValue(data);
+      return isRejectedWithValue(data);
     }
     const data = await Response.json();
     return await data;
   } catch (error) {
-    return rejectWithValue(
+      return isRejectedWithValue(
       error.message || "Network Error: Server is unreachable",
     );
   }

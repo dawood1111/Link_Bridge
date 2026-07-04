@@ -12,13 +12,13 @@ const PostData = createAsyncThunk("PostData", async (data) => {
   formData.append("MinBudget", parseFloat(data.minBudget));
   formData.append("MaxBudget", parseFloat(data.maxBudget));
   formData.append("ProjectStatus", data.projectStatus);
-  data.imagesList.forEach((file, index) => {
+  data.imagesList.forEach((file) => {
     formData.append("ImagesList", file);
   });
 
   try {
     const Response = await fetch(
-      "http://localhost:5194/api/Projects/PostProjects",
+        "http://linkbridge01.runasp.net/api/Projects/PostProjects",
       {
         method: "POST",
 
