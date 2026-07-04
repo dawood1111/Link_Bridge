@@ -15,7 +15,7 @@ export const FetchData = createAsyncThunk(
     formData.append("CompanyLogo", CompanyInfo.companyLogo);
 
     const Response = await fetch(
-        "http://linkbridge01.runasp.net/api/AboutUser/PostCompanyProfile",
+      "https://linkbridge01.runasp.net/api/AboutUser/PostCompanyProfile",
       {
         method: "POST",
 
