@@ -39,7 +39,8 @@ function SignUp() {
       onSubmit,
     });
   const GoogleNavigate = () => {
-    window.location.href = "http://localhost:5194/api/Google/login-google";
+    window.location.href =
+      "https://linkbridge01.runasp.net/api/Google/login-google";
   };
 
   return (

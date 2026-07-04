@@ -26,16 +26,18 @@ namespace Api.Controller
 
 
         private readonly ApplicationDBcontext _context;
+        private readonly string _frontendBaseUrl;
         private readonly UserManager<User> _userManager;
         private readonly SignInManager<User> _signInManager;
         private readonly ICreateToken _createToken;
 
-        public GoogleController(ApplicationDBcontext context, UserManager<User> userManager, SignInManager<User> signInManager, ICreateToken createToken)
+        public GoogleController(ApplicationDBcontext context, UserManager<User> userManager, SignInManager<User> signInManager, ICreateToken createToken, IConfiguration configuration)
         {
             _context = context;
             _userManager = userManager;
             _signInManager = signInManager;
             _createToken = createToken;
+            _frontendBaseUrl = configuration["Frontend:BaseUrl"];
 
         }
         [HttpGet("login-google")]
@@ -77,9 +79,9 @@ namespace Api.Controller
             {
                 var token = _createToken.CreateToken(existingUser);
                 SetAuthCookies(token);
-                return Redirect("http://localhost:5173/MainPage/HomePage");
+                return Redirect($"{_frontendBaseUrl}/MainPage/HomePage");
             }
-            return Redirect("http://localhost:5173/GoogleRegister" +
+            return Redirect($"{_frontendBaseUrl}/GoogleRegister" +
                 $"?email={email}&firstName={FirstName}&lastName={LastName}");
 
 
@@ -134,7 +136,7 @@ namespace Api.Controller
             var Cookies = new CookieOptions
             {
                 HttpOnly = true,
-                Secure = false,
+                Secure = true,
                 SameSite = SameSiteMode.Lax,
                 Expires = DateTime.Now.AddDays(1)
             };

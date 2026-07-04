@@ -133,7 +133,6 @@ builder.Services.AddAuthentication(a =>
 builder.Services.AddScoped<ICreateToken, Token>();
 builder.Services.AddScoped<IProjects, ProjectRepsitory>();
 builder.Services.AddScoped<INotification, NotificationsRepository>();
-
 builder.Services.AddScoped<QuotationPDFServices>();
 
 
@@ -143,10 +142,11 @@ builder.Services.AddScoped<QuotationPDFServices>();
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowReactApp",
+    options.AddPolicy("AllowNetlifyApp",
         policy =>
         {
-            policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "http://localhost:73", "https://linkbridge123.netlify.app", "https://linkbridge01.runasp.net")
+            //"http://localhost:5173", "http://localhost:3000", "http://localhost:73",
+            policy.WithOrigins("https://linkbridge123.netlify.app", "https://linkbridge01.runasp.net")
                   .AllowAnyHeader()
                   .AllowAnyMethod()
                   .AllowCredentials()
@@ -164,15 +164,13 @@ if (!Directory.Exists(webRootPath))
     Directory.CreateDirectory(webRootPath);
 }
 
-// FIX 1: Enable Swagger in Production so you can access it on runasp.net
-// You can keep the environment check if you want, but removing it makes testing live APIs much easier.
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "Demo API V1");
 });
 
-// Redirect the root URL (/) directly to Swagger so you don't see a 404 page
+
 app.MapGet("/", async context =>
 {
     context.Response.Redirect("/swagger");
@@ -186,7 +184,7 @@ app.UseStaticFiles();
 app.UseRouting();
 
 
-app.UseCors("AllowReactApp");
+app.UseCors("AllowNetlifyApp");
 
 app.Use(async (context, next) =>
 {
@@ -197,7 +195,7 @@ app.Use(async (context, next) =>
 });
 
 app.UseCookiePolicy();
-app.UseCors("AllowNetlify");
+
 app.UseAuthentication();
 app.UseAuthorization();
 

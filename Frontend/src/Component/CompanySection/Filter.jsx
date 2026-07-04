@@ -70,7 +70,7 @@ export function FilterSys({ ViewProfileCompany, handleReset }) {
                     {item.images?.map((img, imgIdx) => (
                       <SwiperSlide key={imgIdx}>
                         <img
-                          src={`http://localhost:5194${img.image}`}
+                          src={`https://linkbridge123.netlify.app${img.image}`}
                           alt="Project"
                           className="w-full h-full object-cover"
                         />
