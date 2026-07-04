@@ -4,7 +4,7 @@ export const DeleteNotification = createAsyncThunk(
   async (Id) => {
     console.log("Deleting notification with id:", Id); // ← add this
 
-    await fetch(`http://localhost:5194/api/Notification?id=${Id}`, {
+      const response = await fetch(`https://linkbridge01.runasp.net/api/Notification?id=${Id}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -16,6 +16,6 @@ export const DeleteNotification = createAsyncThunk(
       throw new Error("Failed to delete notification");
     }
     return Id;
-    s;
+    
   },
 );

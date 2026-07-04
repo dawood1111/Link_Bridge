@@ -7,7 +7,7 @@ export const GetNotficationData = createAsyncThunk(
     try {
       // await new Promise((resolve) => setTimeout(resolve, 3000));
       const Response = await fetch(
-        "http://localhost:5194/api/Notification/GetNotifications",
+          "http://linkbridge01.runasp.net/api/Notification/GetNotifications",
         {
           method: "GET",
           headers: {
@@ -17,13 +17,13 @@ export const GetNotficationData = createAsyncThunk(
         },
       );
 
-      if (!Response.ok) {
-        return rejectedWithValue(data);
+        if (!Response.ok) {
+            return isRejectedWithValue(data);
       }
       const data = await Response.json();
       return await data;
     } catch (error) {
-      return rejectWithValue(
+        return isRejectedWithValue(
         error.message || "Network Error: Server is unreachable",
       );
     }

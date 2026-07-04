@@ -6,7 +6,7 @@ export const GoogleRegister = createAsyncThunk(
   async (userData, { rejectWithValue }) => {
     try {
       const response = await fetch(
-        "http://localhost:5194/api/Google/register-google",
+          "https://linkbridge01.runasp.net/api/Google/register-google",
         {
           method: "POST",
           headers: {

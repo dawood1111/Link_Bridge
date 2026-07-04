@@ -4,8 +4,8 @@ export const DeleteQuotationRequest = createAsyncThunk(
   async (Id) => {
     console.log("Deleting Quotation Request with id:", Id);
 
-    await fetch(
-      `http://localhost:5194/api/quotations/DeleteQuotationsRequest?id=${Id}`,
+      const response=await fetch(
+          `http://linkbridge01.runasp.net/api/quotations/DeleteQuotationsRequest?Id=${Id}`,
       {
         method: "DELETE",
         headers: {
@@ -14,7 +14,8 @@ export const DeleteQuotationRequest = createAsyncThunk(
 
         credentials: "include",
       },
-    );
+      );
+    
     if (!response.ok) {
       throw new Error("Failed to delete Quotation Request");
     }

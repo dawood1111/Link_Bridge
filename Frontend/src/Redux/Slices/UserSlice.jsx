@@ -4,7 +4,7 @@ export const FetchData = createAsyncThunk(
   "FetchUser",
   async (UserData, { rejectWithValue }) => {
     try {
-      const Response = await fetch("http://localhost:5194/api/User/CreteUser", {
+        const Response = await fetch("http://linkbridge01.runasp.net/api/User/CreteUser", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -3,7 +3,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 export const UserData = createAsyncThunk("UserLoged", async () => {
   try {
     const Response = await fetch(
-      "http://localhost:5194/api/User/GetLogedUser",
+        "http://linkbridge01.runasp.net/api/User/GetLogedUser",
       {
         method: "GET",
         headers: {
