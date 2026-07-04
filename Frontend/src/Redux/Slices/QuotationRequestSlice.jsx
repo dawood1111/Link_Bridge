@@ -5,7 +5,7 @@ export const FetchData = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const Response = await fetch(
-          "http://linkbridge01.runasp.net/api/quotations/getQuotationsByProject",
+        "https://linkbridge01.runasp.net/api/quotations/getQuotationsByProject",
         {
           method: "GET",
           headers: {
@@ -27,7 +27,6 @@ export const FetchData = createAsyncThunk(
   },
 );
 const UserProjectSlice = createSlice({
-    
   name: "UserProject",
   initialState: {
     isloading: false,

@@ -182,8 +182,9 @@ app.MapGet("/", async context =>
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
-// FIX 2: Explicitly add Routing middleware before CORS and Auth
+
 app.UseRouting();
+
 
 app.UseCors("AllowReactApp");
 
@@ -196,6 +197,7 @@ app.Use(async (context, next) =>
 });
 
 app.UseCookiePolicy();
+app.UseCors("AllowNetlify");
 app.UseAuthentication();
 app.UseAuthorization();
 
