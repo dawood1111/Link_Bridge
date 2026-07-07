@@ -5,7 +5,7 @@ export const FetchData = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const Response = await fetch(
-        "https://linkbridge01.runasp.net/api/quotations/getQuotationsByProject",
+        "http://localhost:5194/api/quotations/getQuotationsByProject",
         {
           method: "GET",
           headers: {

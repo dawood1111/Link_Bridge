@@ -7,7 +7,7 @@ export const GetNotficationData = createAsyncThunk(
     try {
       // await new Promise((resolve) => setTimeout(resolve, 3000));
       const Response = await fetch(
-        "https://linkbridge01.runasp.net/api/Notification/GetNotifications",
+        "http://localhost:5194/api/Notification/GetNotifications",
         {
           method: "GET",
           headers: {

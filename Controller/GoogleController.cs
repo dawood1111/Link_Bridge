@@ -79,9 +79,9 @@ namespace Api.Controller
             {
                 var token = _createToken.CreateToken(existingUser);
                 SetAuthCookies(token);
-                return Redirect($"{_frontendBaseUrl}/MainPage/HomePage");
+                return Redirect($"http://localhost:5194/MainPage/HomePage");
             }
-            return Redirect($"{_frontendBaseUrl}/GoogleRegister" +
+            return Redirect($"http://localhost:5194/GoogleRegister" +
                 $"?email={email}&firstName={FirstName}&lastName={LastName}");
 
 

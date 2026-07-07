@@ -18,7 +18,7 @@ const PostData = createAsyncThunk("PostData", async (data) => {
 
   try {
     const Response = await fetch(
-      "https://linkbridge01.runasp.net/api/Projects/PostProjects",
+      "http://localhost:5194/api/Projects/PostProjects",
       {
         method: "POST",
 

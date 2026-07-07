@@ -6,7 +6,7 @@ export const GetData = createAsyncThunk("FetchProjects", async () => {
     await new Promise((resolve) => setTimeout(resolve, 3000));
 
     const Response = await fetch(
-      "https://linkbridge01.runasp.net/api/Projects/GetUserProjects",
+      "http://localhost:5194/api/Projects/GetUserProjects",
       {
         method: "GET",
         headers: {

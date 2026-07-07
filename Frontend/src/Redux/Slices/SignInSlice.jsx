@@ -2,18 +2,15 @@ import { createAsyncThunk, isRejectedWithValue } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 
 export const FetchData = createAsyncThunk("FetchUser", async (UserData) => {
-  const Response = await fetch(
-    "https://linkbridge01.runasp.net/api/User/Login",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-
-      body: JSON.stringify(UserData),
+  const Response = await fetch("http://localhost:5194/api/User/Login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
     },
-  );
+    credentials: "include",
+
+    body: JSON.stringify(UserData),
+  });
   if (!Response.ok) {
     const Error = await Response.json();
     return isRejectedWithValue(Error);

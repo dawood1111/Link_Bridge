@@ -145,8 +145,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowNetlifyApp",
         policy =>
         {
-            //"http://localhost:5173", "http://localhost:3000", "http://localhost:73",
-            policy.WithOrigins("https://linkbridge123.netlify.app", "https://linkbridge01.runasp.net")
+            //
+            policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "http://localhost:73", "https://linkbridge123.netlify.app", "https://linkbridge01.runasp.net")
                   .AllowAnyHeader()
                   .AllowAnyMethod()
                   .AllowCredentials()
