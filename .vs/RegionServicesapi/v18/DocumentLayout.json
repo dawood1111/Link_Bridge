@@ -7,6 +7,14 @@
       "RelativeMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|c:\\users\\dawoo\\onedrive\\desktop\\construction_and_net\\api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|c:\\users\\dawoo\\onedrive\\desktop\\construction_and_net\\api\\frontend\\src\\redux\\slices\\feedslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|solutionrelative:frontend\\src\\redux\\slices\\feedslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|c:\\users\\dawoo\\onedrive\\desktop\\construction_and_net\\api\\frontend\\src\\redux\\slices\\signinslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|solutionrelative:frontend\\src\\redux\\slices\\signinslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
@@ -17,10 +25,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|c:\\users\\dawoo\\onedrive\\desktop\\construction_and_net\\api\\frontend\\src\\redux\\slices\\notificationdeleteslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|solutionrelative:frontend\\src\\redux\\slices\\notificationdeleteslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|c:\\users\\dawoo\\onedrive\\desktop\\construction_and_net\\api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|c:\\users\\dawoo\\onedrive\\desktop\\construction_and_net\\api\\controller\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -59,10 +63,6 @@
       "RelativeMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|solutionrelative:frontend\\src\\redux\\slices\\projectsslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|c:\\users\\dawoo\\onedrive\\desktop\\construction_and_net\\api\\frontend\\src\\redux\\slices\\feedslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|solutionrelative:frontend\\src\\redux\\slices\\feedslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|c:\\users\\dawoo\\onedrive\\desktop\\construction_and_net\\api\\frontend\\src\\redux\\slices\\modalslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{2B69AF44-EBD7-49DB-B485-E2D25919F478}|RegionServicesapi.csproj|solutionrelative:frontend\\src\\redux\\slices\\modalslice.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
@@ -82,7 +82,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -97,6 +97,14 @@
               "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "appsettings.json",
@@ -104,39 +112,27 @@
               "RelativeDocumentMoniker": "appsettings.json",
               "ToolTip": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\appsettings.json",
               "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAApAAAAAAAAAA==",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAA4AAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-07-04T09:53:42.206Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "GetNotificationSlice.jsx",
-              "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\GetNotificationSlice.jsx",
-              "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\GetNotificationSlice.jsx",
-              "ToolTip": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\GetNotificationSlice.jsx",
-              "RelativeToolTip": "Frontend\\src\\Redux\\Slices\\GetNotificationSlice.jsx",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-07-04T09:02:26.591Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAIoAAAAAAAAAAAAgwJQAAACTAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJMAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-03T20:49:07.119Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "NotificationDeleteSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\NotificationDeleteSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\NotificationDeleteSlice.jsx",
@@ -144,12 +140,11 @@
               "RelativeToolTip": "Frontend\\src\\Redux\\Slices\\NotificationDeleteSlice.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-07-04T09:05:31.503Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-04T09:05:31.503Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "GoogleRegisterSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\GoogleRegisterSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\GoogleRegisterSlice.jsx",
@@ -157,12 +152,11 @@
               "RelativeToolTip": "Frontend\\src\\Redux\\Slices\\GoogleRegisterSlice.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-07-04T09:00:45.321Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-04T09:00:45.321Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "SignInSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\SignInSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\SignInSlice.jsx",
@@ -170,12 +164,11 @@
               "RelativeToolTip": "Frontend\\src\\Redux\\Slices\\SignInSlice.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-07-04T08:55:29.759Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-04T08:55:29.759Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "QuotationDeleteSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\QuotationDeleteSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\QuotationDeleteSlice.jsx",
@@ -186,16 +179,8 @@
               "WhenOpened": "2026-07-04T09:03:06.771Z"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
-            },
-            {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "QuotationRequestSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\QuotationRequestSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\QuotationRequestSlice.jsx",
@@ -207,7 +192,32 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
+              "Title": "FeedSlice.jsx",
+              "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\FeedSlice.jsx",
+              "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\FeedSlice.jsx",
+              "ToolTip": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\FeedSlice.jsx",
+              "RelativeToolTip": "Frontend\\src\\Redux\\Slices\\FeedSlice.jsx",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAADQAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-07-04T08:48:47.713Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GetNotificationSlice.jsx",
+              "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\GetNotificationSlice.jsx",
+              "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\GetNotificationSlice.jsx",
+              "ToolTip": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\GetNotificationSlice.jsx",
+              "RelativeToolTip": "Frontend\\src\\Redux\\Slices\\GetNotificationSlice.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-07-04T09:02:26.591Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "UserController.cs",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Controller\\UserController.cs",
               "RelativeDocumentMoniker": "Controller\\UserController.cs",
@@ -219,7 +229,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "PostQuotationSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\PostQuotationSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\PostQuotationSlice.jsx",
@@ -231,7 +241,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "NotificationSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\NotificationSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\NotificationSlice.jsx",
@@ -243,7 +253,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "CompanySetupSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\CompanySetupSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\CompanySetupSlice.jsx",
@@ -255,7 +265,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "LogedUserSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\LogedUserSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\LogedUserSlice.jsx",
@@ -267,7 +277,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "ProjectsSlice.jsx",
               "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\ProjectsSlice.jsx",
               "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\ProjectsSlice.jsx",
@@ -300,18 +310,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
               "WhenOpened": "2026-07-04T08:54:33.384Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "FeedSlice.jsx",
-              "DocumentMoniker": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\FeedSlice.jsx",
-              "RelativeDocumentMoniker": "Frontend\\src\\Redux\\Slices\\FeedSlice.jsx",
-              "ToolTip": "C:\\Users\\dawoo\\OneDrive\\Desktop\\Construction_And_Net\\Api\\Frontend\\src\\Redux\\Slices\\FeedSlice.jsx",
-              "RelativeToolTip": "Frontend\\src\\Redux\\Slices\\FeedSlice.jsx",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
-              "WhenOpened": "2026-07-04T08:48:47.713Z"
             },
             {
               "$type": "Document",

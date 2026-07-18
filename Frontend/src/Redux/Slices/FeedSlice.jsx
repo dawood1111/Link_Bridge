@@ -49,9 +49,7 @@ const FeedSlice = createSlice({
         state.error = action.error.message;
         state.rejected = true;
       }));
-    FilterCategory: (state, action) => {
-      state.SetCategory = action.payload;
-    };
+    
   },
 });
 export default FeedSlice.reducer;

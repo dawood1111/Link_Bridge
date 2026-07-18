@@ -24,8 +24,8 @@ function SignIn() {
   }
   const { handleChange, values, errors, handleSubmit } = useFormik({
     initialValues: {
-      Email: "",
-      Password: "",
+      email: "",
+      password: "",
     },
 
     validationSchema: SignInSchema,
@@ -92,17 +92,17 @@ function SignIn() {
               Email
             </label>
             <input
-              id="Email"
+              id="email"
               type="text"
-              value={values.Email}
-              name="Email"
+              value={values.email}
+              name="email"
               onChange={handleChange}
               className=" bg-gray-100  sm:w-110 w-90 pl-2  pt-3 pb-3 rounded-sm shadow-sm"
             />
             <div>
-              {errors.Email && (
+              {errors.email && (
                 <p className="text-red-600 text-[12px] font-[Poppins,sans-serif] ml-1 mt-[-6px]">
-                  {errors.Email}
+                  {errors.email}
                 </p>
               )}
             </div>
@@ -111,18 +111,18 @@ function SignIn() {
               Password
             </label>
             <input
-              id="Password"
-              type="Password"
-              name="Password"
-              value={values.Password}
+              id="password"
+              type="password"
+              name="password"
+              value={values.password}
               onChange={handleChange}
               className="  bg-gray-100  sm:w-110 w-90 pl-2  pt-3 pb-3 rounded-sm shadow-sm"
             />
 
             <div>
-              {errors.Password && (
+              {errors.password && (
                 <p className="text-red-600 text-[12px] font-[Poppins,sans-serif] ml-1 mt-[-6px]">
-                  {errors.Password}
+                  {errors.password}
                 </p>
               )}
             </div>
