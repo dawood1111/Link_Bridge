@@ -5,7 +5,7 @@ export const GetData = createAsyncThunk("GetData", async () => {
   try {
     // await new Promise((resolve) => setTimeout(resolve, 3000));
     const Response = await fetch(
-      "https://linkbridge01.runasp.net/api/Projects/GetProjects",
+      "http://localhost:5194/api/Projects/GetProjects",
       {
         method: "GET",
         headers: {
@@ -49,9 +49,7 @@ const FeedSlice = createSlice({
         state.error = action.error.message;
         state.rejected = true;
       }));
-    FilterCategory: (state, action) => {
-      state.SetCategory = action.payload;
-    };
+    
   },
 });
 export default FeedSlice.reducer;

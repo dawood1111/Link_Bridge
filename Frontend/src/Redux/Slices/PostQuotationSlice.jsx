@@ -5,7 +5,7 @@ export const PostData = createAsyncThunk(
   "PostQuotation",
   async (Data, { rejectWithValue }) => {
     const Response = await fetch(
-      "https://linkbridge01.runasp.net/api/quotations/generate",
+      "http://localhost:5194/api/quotations/generate",
 
       {
         method: "POST",

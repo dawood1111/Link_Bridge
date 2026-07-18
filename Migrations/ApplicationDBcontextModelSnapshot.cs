@@ -87,19 +87,19 @@ namespace RegionServicesapi.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "d6fb5ce8-a6cc-4d88-9142-0b29a3fa3d6e",
+                            Id = "e8e8e78e-da5b-4819-a6d5-3a1b6ffcb0c2",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "c0656386-3b97-4b23-b7e4-e84e24966227",
+                            Id = "4dfc3754-4aca-475a-82b5-9189b3a447a3",
                             Name = "User",
                             NormalizedName = "USER"
                         },
                         new
                         {
-                            Id = "5750130e-8c3e-442e-9007-bf2bc625dc0e",
+                            Id = "e0162aa4-b08e-48de-94ad-08892f660e7f",
                             Name = "Company",
                             NormalizedName = "COMPANY"
                         });

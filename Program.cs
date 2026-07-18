@@ -22,8 +22,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSwaggerGen(option =>
@@ -80,10 +79,10 @@ builder.Services.AddAuthentication(a =>
     a.DefaultAuthenticateScheme =
     a.DefaultChallengeScheme =
     a.DefaultForbidScheme =
-    a.DefaultSignInScheme = JwtBearerDefaults.AuthenticationScheme;
+    a.DefaultSignInScheme =
     a.DefaultSignOutScheme = JwtBearerDefaults.AuthenticationScheme;
 }).AddJwtBearer(option =>
-#pragma warning disable CS8604 // Possible null reference argument.
+#pragma warning disable CS8604 
 
 {
     option.TokenValidationParameters = new TokenValidationParameters
@@ -138,15 +137,13 @@ builder.Services.AddScoped<QuotationPDFServices>();
 
 
 
-
-
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowNetlifyApp",
+    options.AddPolicy("AllowReact",
         policy =>
         {
-            //"http://localhost:5173", "http://localhost:3000", "http://localhost:73",
-            policy.WithOrigins("https://linkbridge123.netlify.app", "https://linkbridge01.runasp.net")
+
+            policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "http://localhost:73")
                   .AllowAnyHeader()
                   .AllowAnyMethod()
                   .AllowCredentials()
@@ -180,11 +177,8 @@ app.MapGet("/", async context =>
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
-
 app.UseRouting();
-
-
-app.UseCors("AllowNetlifyApp");
+app.UseCors("AllowReact");
 
 app.Use(async (context, next) =>
 {
@@ -195,7 +189,6 @@ app.Use(async (context, next) =>
 });
 
 app.UseCookiePolicy();
-
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -5,7 +5,7 @@ export const NotificationData = createAsyncThunk(
   async (Data) => {
     try {
       const Response = await fetch(
-        "https://linkbridge01.runasp.net/api/Notification/SendNotification",
+        "http://localhost:5194/api/Notification/SendNotification",
         {
           method: "POST",
           headers: {

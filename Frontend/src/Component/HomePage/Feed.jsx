@@ -118,7 +118,7 @@ export function Feed({ data }) {
                     {item.images?.map((img, imgIdx) => (
                       <SwiperSlide key={imgIdx}>
                         <img
-                          src={`https://linkbridge01.runasp.net${img.image}`}
+                          src={`http://localhost:5194${img.image}`}
                           alt="Project"
                           className="w-full sm:w-120 h-full object-cover sm:rounded-tl-2xl sm:rounded-bl-xl sm:h-full overflow-hidden cursor-pointer rounded-tr-xl rounded-tl-xl"
                           onClick={() => HandleImages(img.image)}
@@ -311,7 +311,7 @@ export function Feed({ data }) {
           </button>
           {
             <img
-              src={`https://linkbridge123.netlify.app${OpenImage}`}
+              src={`http://localhost:5194${OpenImage}`}
               alt=""
               className=" rounded-sm"
             />

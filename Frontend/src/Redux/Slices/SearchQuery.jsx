@@ -8,7 +8,7 @@ export const FetchSearchQuery = createAsyncThunk(
     const params = new URLSearchParams();
     if (CompanyName) params.append("CompanyName", CompanyName);
     const Response = await fetch(
-      `https://linkbridge01.runasp.net/api/AboutUser/GetCompanyProfile?CompanyName=${CompanyName}`,
+      `http://localhost:5194/api/AboutUser/GetCompanyProfile?CompanyName=${CompanyName}`,
       {
         method: "GET",
         headers: {
