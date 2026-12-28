@@ -1,7 +1,7 @@
-import { createAsyncThunk, isRejectedWithValue } from "@reduxjs/toolkit";
+import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 
-export const FetchData = createAsyncThunk("FetchUser", async (UserData) => {
+export const FetchData = createAsyncThunk("FetchUser", async (UserData, { rejectWithValue }) => {
   const Response = await fetch("http://localhost:5194/api/User/Login", {
     method: "POST",
     headers: {
@@ -12,8 +12,7 @@ export const FetchData = createAsyncThunk("FetchUser", async (UserData) => {
     body: JSON.stringify(UserData),
   });
   if (!Response.ok) {
-    const Error = await Response.json();
-    return isRejectedWithValue(Error);
+    return rejectWithValue(await Response.text());
   }
 
   return await Response.json();
@@ -42,6 +41,7 @@ const SignInSlice = createSlice({
         state.error = null;
       }),
       builder.addCase(FetchData.rejected, (state, action) => {
+        state.isloading = false;
         state.error = true;
       }));
   },

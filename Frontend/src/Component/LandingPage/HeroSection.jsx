@@ -1,77 +1,40 @@
-import React from "react";
 import HeroSectionImg from "../../Images/scott-blake-x-ghf9LjrVg-unsplash.jpg";
-import { useNavigate } from "react-router-dom";
-import { FaBuilding } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 function HeroSection() {
-  const Navigate = useNavigate();
-
   return (
-    <div className="relative w-full h-[420px] sm:h-[600px] flex items-center overflow-hidden">
+    <section className="relative flex items-end min-h-[560px] sm:min-h-[640px] overflow-hidden bg-[#060f24]">
       <img
         src={HeroSectionImg}
-        className="absolute w-full h-full object-cover"
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
       />
+      <div className="absolute inset-0 bg-linear-to-r from-[#060f24]/95 via-[#0c2b78]/75 to-[#0c2b78]/10" />
 
-      <div className="absolute inset-0 bg-gradient-to-r from-[#060f24]/90 via-[#0c2b78]/75 to-transparent" />
-
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `
-            repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 100px),
-            repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 100px)
-          `,
-        }}
-      />
-
-      <div className="relative z-10 max-w-2xl px-8 sm:px-16 space-y-6">
-        <div
-          className="inline-flex items-center gap-2 bg-orange-400/15 border border-orange-400/40
-            text-orange-400 text-[11px] font-medium tracking-widest uppercase px-3 py-1.5
-            rounded-full animate-[heroBadge_0.7s_ease_both]"
-        >
-          <FaBuilding size={11} />
-          Trusted Network
-        </div>
-
-        <h1
-          className="font-['Cormorant_Garamond'] text-5xl sm:text-6xl font-light text-white
-            leading-tight animate-[heroFadeUp_0.8s_0.15s_ease_both]"
-        >
-          Connect with
-          <br />
-          <span className="font-semibold">Trusted Companies</span>
+      <div className="relative z-10 w-full mx-auto max-w-6xl px-5 sm:px-8 pt-32 pb-16 sm:pb-20">
+        <h1 className="max-w-2xl text-4xl! sm:text-6xl! font-semibold! leading-[1.08]! tracking-tight text-white! text-balance m-0!">
+          Find the right company for your project
         </h1>
-
-        <p
-          className="text-[15px] font-light text-white/60 leading-relaxed
-            animate-[heroFadeUp_0.8s_0.3s_ease_both]"
-        >
-          Find reliable partners, compare ratings,
-          <br />
-          and get your project done faster.
+        <p className="max-w-xl mt-5! mb-0! text-lg text-white/90">
+          Post your construction or IT project, receive quotations from
+          companies, and choose the one that fits your budget.
         </p>
-
-        <div className="flex gap-3 animate-[heroFadeUp_0.8s_0.45s_ease_both]">
-          <button
-            onClick={() => Navigate("SignUp")}
-            className="bg-white text-[#0c2b78] px-7 py-3 rounded-sm text-sm font-semibold
-              transition-all duration-250 hover:bg-[#0c2b78] hover:text-white
-              hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+        <div className="flex flex-wrap gap-3 mt-8">
+          <Link
+            to="/SignUp"
+            className="bg-orange-400! text-[#060f24]! px-7 py-3.5 rounded-sm font-semibold hover:bg-orange-300! transition-colors"
           >
-            Get Started
-          </button>
-          <button
-            className="border border-white/35 text-white/85 px-7 py-3 rounded-sm text-sm font-medium
-              transition-all duration-250 hover:bg-white/10 hover:border-white/60
-              hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+            Create an account
+          </Link>
+          <a
+            href="#how-it-works"
+            className="border border-white/70 text-white! px-7 py-3.5 rounded-sm font-medium hover:bg-white/10! transition-colors"
           >
-            Explore
-          </button>
+            See how it works
+          </a>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

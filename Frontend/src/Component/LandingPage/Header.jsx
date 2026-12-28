@@ -1,18 +1,28 @@
+import { Link } from "react-router-dom";
+
 function Header() {
-  const HeaderText = "text-[#0c2b78] mx-4 cursor-pointer hover:text-[#0c2b78]";
+  const linkStyle = "text-white! hover:underline underline-offset-4 py-2";
 
   return (
-    <>
-      <div className="absolute top-0 left-0 right-0 flex justify-between items-center h-18 z-8 bg-linear-to-r from-slate-900 to-blue-900 px-6 ">
-        <div className="font-bold text-2xl text-white"> LinkBridge</div>
+    <header className="absolute inset-x-0 top-0 z-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+        <Link to="/" className="font-bold text-2xl text-white!">
+          LinkBridge
+        </Link>
+        <nav aria-label="Main" className="flex! items-center gap-7">
+          <a href="#solutions" className={`${linkStyle} hidden md:block`}>
+            What you get
+          </a>
+          <a href="#how-it-works" className={`${linkStyle} hidden md:block`}>
+            How it works
+          </a>
+          <Link to="/SignIn" className={linkStyle}>
+            Sign in
+          </Link>
+        </nav>
       </div>
-      <div className="shadow-2xl bg-white flex justify-center items-center h-16 [clip-path:polygon(10%_0,100%_0,100%_10%,100%_100%,0_100%,0%_100%)] absolute top-10 z-10 right-16 left-90 ">
-        <div className={HeaderText}>About</div>
-        <div className={HeaderText}>Services</div>
-        <div className={HeaderText}>Contact</div>
-        <div className={HeaderText}>Blog</div>
-      </div>
-    </>
+    </header>
   );
 }
+
 export default Header;
