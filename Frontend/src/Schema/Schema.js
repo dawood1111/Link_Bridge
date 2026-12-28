@@ -44,7 +44,7 @@ const SignInSchema =yup.object().shape({
   projectStatus: yup.string().required("Status is required"),
   projectCategory: yup.string().required("Category is required"),
   minBudget: yup.number()
-    .min(0, "Must be positive")
+    .min(0, "Use 0 or more")
     .required("Min budget is required"),
   maxBudget: yup.number()
     .min(yup.ref("minBudget"), "Max must be greater than min")

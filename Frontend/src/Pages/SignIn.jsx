@@ -4,7 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { useFormik } from "formik";
 import { FetchData } from "../Redux/Slices/SignInSlice.jsx";
 import { SignInSchema } from "../Schema/Schema.js";
-import { AuthLayout, Field, SubmitButton } from "../Component/AuthLayout.jsx";
+import { AuthLayout, SubmitButton } from "../Component/AuthLayout.jsx";
+import { Alert, Field } from "../Component/ui.jsx";
 
 function SignIn() {
   const Navigate = useNavigate();
@@ -47,16 +48,16 @@ function SignIn() {
         autoComplete="current-password"
       />
       {failed && (
-        <p role="alert" className="text-red-700 m-0!">
+        <Alert>
           We couldn't sign you in. Check your email and password.
-        </p>
+        </Alert>
       )}
       <SubmitButton busy={isloading}>
         {isloading ? "Signing in…" : "Sign in"}
       </SubmitButton>
       <p>
         New here?{" "}
-        <Link to="/SignUp" className="text-[#0c2b78]! underline">
+        <Link to="/SignUp" className="text-brand underline">
           Create an account
         </Link>
       </p>

@@ -1,136 +1,91 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, NavLink, Outlet } from "react-router-dom";
+import { FaBell, FaHome, FaRegFolderOpen, FaSignOutAlt } from "react-icons/fa";
+import { CompanySearch } from "../Component/CompanySection/CompanySearch";
+import { Avatar } from "../Component/ui";
+import { ClearInfo } from "../Redux/Slices/SignInSlice";
+import { clearSignUp } from "../Redux/Slices/UserSlice";
+import { UserData } from "../Redux/Slices/LogedUserSlice";
 
-import SideBar from "../Component/SideBar.jsx";
-import { SearchBar } from "../Component/CompanySection/SearchBar.jsx";
-import { AutoComplete } from "../Component/CompanySection/AutoComplete.jsx";
-import { CompanyCard } from "../Component/CompanySection/CompanyCard.jsx";
-import { CompanyProfile } from "../Component/CompanySection/CompanyProfile.jsx";
-import { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-import { Outlet } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { FetchData } from "../Redux/Slices/GetCompanies.jsx";
-import { FetchSearchQuery } from "../Redux/Slices/SearchQuery.jsx";
-import { Input, Loader } from "semantic-ui-react";
-import { FaTimes } from "react-icons/fa";
-import MobileBar from "../Component/MobileBar.jsx";
+const pages = [
+  { to: "/MainPage/HomePage", label: "Find projects", icon: FaHome },
+  { to: "/MainPage/Projects", label: "My projects", icon: FaRegFolderOpen },
+  { to: "/MainPage/Notifications", label: "Notifications", icon: FaBell },
+];
 
 function MainPage() {
-  const [SearchInput, SetInput] = useState("");
-  const [Item0, SetItem] = useState("");
-  const [ShowResult, SetShowResults] = useState(false);
-  const [Show, SetShow] = useState(false);
-  const [index, setIndex] = useState("");
-  const [LastQuery, SetLastQuery] = useState("");
-  const [State, SetState] = useState(false);
+  const dispatch = useDispatch();
+  const user = useSelector((state) => state.logedUser.UserData);
+  const [signOutFailed, setSignOutFailed] = useState(false);
 
-  const SelectData = useSelector((S) => S.AllCompanies.GetData);
-  const { SearchData, isloading, isEmpty } = useSelector(
-    (state) => state.SearchQuery,
-  );
-  const { Item } = useSelector((state) => state.modal);
-
-  const Dispatch = useDispatch();
   useEffect(() => {
-    Dispatch(FetchData({}));
-  }, []);
+    dispatch(UserData());
+  }, [dispatch]);
 
-  const HandleClick = () => {
-    Dispatch(FetchSearchQuery({ CompanyName: SearchInput }));
-    SetInput("");
-    SetState(true);
-    SetLastQuery(SearchInput);
+  const signOut = async () => {
+    try {
+      const response = await fetch("http://localhost:5194/api/User/LogOut", {
+        method: "POST",
+        credentials: "include",
+      });
+      if (!response.ok) throw new Error("Logout failed");
+      dispatch(ClearInfo());
+      dispatch(clearSignUp());
+      window.location.replace("/SignIn");
+    } catch (error) {
+      console.error(error);
+      setSignOutFailed(true);
+    }
   };
 
-  const HandleReset = () => {
-    SetShow(false);
-    SetItem("");
-  };
-
-  const HandleViewProfile = (item, index) => {
-    SetShow(true);
-    SetItem(item);
-    setIndex(index);
-  };
   return (
-    <div className="drawer lg:drawer-open bg-gray-100 min-h-screen w-full ">
-      <input id="my-drawer-4" type="checkbox" className="drawer-toggle" />
-
-      <div className="drawer-content flex flex-col min-h-screen w-screen bg-gray-100  ">
-        <nav className="navbar sm:w-full w-full flex justify-center items-center  bg-white text-[#0c2b78] shadow-sm sticky top-0  z-30 h-26 rounded-tl-sm rounded-bl-sm sm:ml-16   ">
-          <div className="navbar-start mt-5 ml-3 ">
-            <p
-              className="text-3xl font-bold tracking-tight"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              Link Bridge
-            </p>
-          </div>
-
-          <div className="navbar-center ">
-            <div className="flex flex-col items-center pt-4  h-auto w-auto  relative ">
-              <SearchBar
-                onChange={SetInput}
-                onClick={HandleClick}
-                value={SearchInput}
-              />
-
-              {!ShowResult && (
-                <AutoComplete
-                  SearchInput={SearchInput}
-                  data={SelectData}
-                  onSelect={SetInput}
-                />
-              )}
-            </div>
-          </div>
-          {LastQuery != null && State && (
-            <div className="bg-white fixed h-150 sm:top-60 flex flex-col  items-center w-110 sm:left-320 shadow-xl rounded-xl p-4  overflow-x-hidden hide-scrollbar left-30 top-30   ">
-              <div className="stat-title text-blue-950 text-[14px]  relative top-[-12px] w-full h-10   z-40 mb-4">
-                <button
-                  className="absolute right-3 top-3 text-[#0c2b78s] cursor-pointer"
-                  onClick={() => SetState(false)}
-                >
-                  <FaTimes />
-                </button>
-              </div>
-              {!Show && (
-                <div>
-                  <CompanyCard
-                    c
-                    QuerySearch={SearchData}
-                    ViewCompanyProfile={HandleViewProfile}
-                  />
-                </div>
-              )}
-
-              {isloading && (
-                <div className="flex justify-center items-center h-96">
-                  <Loader active inline="centered" />
-                </div>
-              )}
-            </div>
-          )}
-        </nav>
-        <div className="flex flex-col items-center p-4">
-          <Outlet />
+    <div className="min-h-screen bg-mist max-md:pb-20">
+      <header className="sticky top-0 z-30 bg-white border-b border-line">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8 h-18 flex items-center gap-4 lg:gap-8">
+          <Link to="/MainPage/HomePage" className="font-semibold text-xl">
+            LinkBridge
+          </Link>
+          <nav
+            aria-label="Main"
+            className="flex! gap-1 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:justify-around max-md:bg-white max-md:border-t max-md:border-line max-md:p-1.5"
+          >
+            {pages.map(({ to, label, icon: Icon }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className={({ isActive }) =>
+                  `flex max-md:flex-col items-center max-md:gap-1 max-md:text-xs px-4 py-2 rounded-lg font-medium ${isActive ? "bg-[#EAF1FF] text-brand-dark" : "text-soft hover:bg-mist hover:text-ink"}`
+                }
+              >
+                <Icon aria-hidden="true" className="md:hidden text-lg" />
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+          <CompanySearch />
+          <span className="max-sm:hidden" title={user?.userName}>
+            <Avatar name={user?.userName} />
+          </span>
+          <button
+            type="button"
+            onClick={signOut}
+            aria-label="Sign out"
+            title="Sign out"
+            className="w-11 h-11 -ml-2 shrink-0 rounded-lg flex items-center justify-center text-soft hover:bg-mist hover:text-ink"
+          >
+            <FaSignOutAlt aria-hidden="true" />
+          </button>
         </div>
-      </div>
-      <div className="  drawer-side is-drawer-close:overflow-visible z-50  flex flex-col items-start bg-white text-[#0c2b78] is-drawer-close:w-14 is-drawer-open:w-64">
-        <label
-          htmlFor="my-drawer-4"
-          aria-label="close sidebar "
-          className="drawer-overlay"
-        ></label>
-        <SideBar />
-      </div>
-      <MobileBar />
-
-      <div className="fixed left-150 z-50 top-22">
-        {Show && Item0 && (
-          <CompanyProfile BackBtn={() => SetShow(false)} item={Item0} />
+        {signOutFailed && (
+          <p role="alert" className="bg-red-50 text-red-800 text-center py-2">
+            We couldn't sign you out. Try again.
+          </p>
         )}
-      </div>
+      </header>
+      <main className="mx-auto max-w-7xl px-4 sm:px-8 py-8">
+        <Outlet />
+      </main>
     </div>
   );
 }

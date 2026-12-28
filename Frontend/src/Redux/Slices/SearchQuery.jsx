@@ -3,12 +3,10 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 export const FetchSearchQuery = createAsyncThunk(
   "SearchQuery/fetch",
   async ({ CompanyName }) => {
-    await new Promise((resolve) => setTimeout(resolve, 4000));
-
     const params = new URLSearchParams();
     if (CompanyName) params.append("CompanyName", CompanyName);
     const Response = await fetch(
-      `http://localhost:5194/api/AboutUser/GetCompanyProfile?CompanyName=${CompanyName}`,
+      `http://localhost:5194/api/AboutUser/GetCompanyProfile?${params}`,
       {
         method: "GET",
         headers: {
@@ -19,8 +17,7 @@ export const FetchSearchQuery = createAsyncThunk(
     );
     const data = await Response.json();
     if (!Response.ok) {
-      const Error = await Response.json();
-      return Error;
+      throw new Error("Failed to search companies");
     }
     return data;
   },

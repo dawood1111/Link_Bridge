@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { primaryButton } from "../ui";
 import learn from "../../Images/learn.jpg";
 
 const steps = [
@@ -17,37 +19,35 @@ const steps = [
 
 function HowItsWorkSection() {
   return (
-    <section id="how-it-works" className="bg-[#0c2b78] text-white">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <section id="how-it-works" className="bg-mist">
+      <div className="mx-auto max-w-7xl px-5 sm:px-10 py-20 sm:py-28 grid lg:grid-cols-2 gap-12 items-center">
+        <img
+          src={learn}
+          alt="Two people planning a project on a whiteboard"
+          loading="lazy"
+          className="w-full h-72 lg:h-[520px] object-cover rounded-2xl"
+        />
         <div>
-          <h2 className="text-4xl! sm:text-5xl! font-bold! tracking-[-0.03em] text-white! m-0!">
+          <h2 className="text-4xl sm:text-5xl font-medium tracking-[-0.035em]">
             How it works
           </h2>
-          <ol className="mt-8! mb-0! p-0! list-none!">
+          <ol className="grid gap-7 mt-9 mb-10">
             {steps.map(({ title, desc }, index) => (
-              <li
-                key={title}
-                className="flex gap-5 py-5 border-t border-white/25"
-              >
-                <span className="w-7 text-2xl leading-7 font-semibold text-orange-400">
+              <li key={title} className="flex gap-5">
+                <span className="shrink-0 w-10 h-10 rounded-full bg-white text-brand font-semibold flex items-center justify-center">
                   {index + 1}
                 </span>
                 <div>
-                  <h3 className="text-xl! leading-7! font-semibold! text-white! m-0!">
-                    {title}
-                  </h3>
-                  <p className="mt-1! text-base text-white/85">{desc}</p>
+                  <h3 className="text-xl leading-10">{title}</h3>
+                  <p className="text-soft">{desc}</p>
                 </div>
               </li>
             ))}
           </ol>
+          <Link to="/SignUp" className={primaryButton}>
+            Create an account
+          </Link>
         </div>
-        <img
-          src={learn}
-          alt=""
-          loading="lazy"
-          className="w-full h-72 lg:h-[420px] object-cover rounded-sm"
-        />
       </div>
     </section>
   );

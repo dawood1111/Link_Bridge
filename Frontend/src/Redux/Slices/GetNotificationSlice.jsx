@@ -1,9 +1,9 @@
-import { createAsyncThunk, isRejectedWithValue } from "@reduxjs/toolkit";
+import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 
 export const GetNotficationData = createAsyncThunk(
   "GetNotficationData",
-  async () => {
+  async (_, { rejectWithValue }) => {
     try {
       // await new Promise((resolve) => setTimeout(resolve, 3000));
       const Response = await fetch(
@@ -18,12 +18,12 @@ export const GetNotficationData = createAsyncThunk(
       );
 
       if (!Response.ok) {
-        return isRejectedWithValue(data);
+        return rejectWithValue(Response.status);
       }
       const data = await Response.json();
       return await data;
     } catch (error) {
-      return isRejectedWithValue(
+      return rejectWithValue(
         error.message || "Network Error: Server is unreachable",
       );
     }

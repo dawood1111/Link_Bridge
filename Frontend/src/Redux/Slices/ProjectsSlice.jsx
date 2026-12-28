@@ -5,7 +5,6 @@ export const GetData = createAsyncThunk(
   "FetchProjects",
   async (_, { rejectWithValue }) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 3000));
 
       const Response = await fetch(
         "http://localhost:5194/api/Projects/GetUserProjects",

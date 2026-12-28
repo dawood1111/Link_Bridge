@@ -1,16 +1,17 @@
-import react from "react";
 import { useState } from "react";
 import { GoogleRegister } from "../Redux/Slices/GoogleRegisterSlice";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import { useSearchParams } from "react-router-dom";
+import { Alert, Field, primaryButton } from "../Component/ui";
 export function GoogleRegisterPage() {
   const [searchParams] = useSearchParams();
   const email = searchParams.get("email");
   const firstName = searchParams.get("firstName");
   const lastName = searchParams.get("lastName");
 
+  const [failed, setFailed] = useState(false);
   const Dispatch = useDispatch();
   const Navigator = useNavigate();
 
@@ -25,58 +26,38 @@ export function GoogleRegisterPage() {
     onSubmit: async (values) => {
       const DispatchData = await Dispatch(GoogleRegister(values));
       if (GoogleRegister.fulfilled.match(DispatchData)) {
-        Navigator("/CompanySetup");
+        Navigator(values.role === "Company" ? "/CompanySetup" : "/MainPage/HomePage");
       } else {
-        alert("Google Registration failed");
+        setFailed(true);
       }
     },
   });
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="min-h-screen flex items-center justify-center bg-gray-100"
-    >
-      <div className="bg-white p-8 rounded-sm shadow-md w-96">
-        <h2 className="text-2xl font-bold mb-6 text-center">
-          Complete Your Registration
-        </h2>
-        <div className="mb-4">
-          <label className="block text-gray-700 mb-2">Phone Number</label>
-          <input
-            type="text"
-            name="phoneNumber"
-            value={values.phoneNumber}
-            onChange={handleChange}
-            className="w-full px-3 py-2 border rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            required
-          />
-        </div>
-        <div className="mb-6">
-          <label className="block text-gray-700 mb-2">Role</label>
-          <select
-            name="role"
-            value={values.role}
-            onChange={handleChange}
-            className="w-full px-3 py-2 border rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            required
-          >
-            <option value="" disabled>
-              Select your role
-            </option>
-            <option value="User">User</option>
-            <option value="Company">Company</option>
-          </select>
-        </div>
-
-        <button
-          type="submit"
-          className="w-full bg-blue-500 text-white py-2 rounded-sm hover:bg-blue-600 transition duration-200"
-        >
-          Complete Registration
+    <div className="min-h-screen bg-mist flex items-center justify-center p-5">
+      <form onSubmit={handleSubmit} className="w-full max-w-md p-7 bg-white rounded-xl grid gap-5">
+        <h1 className="text-3xl">Finish your account</h1>
+        <Field
+          label="Phone number"
+          name="phoneNumber"
+          type="tel"
+          value={values.phoneNumber}
+          onChange={handleChange}
+          required
+        />
+        <Field label="What brings you here?" as="select" name="role" value={values.role} onChange={handleChange} required>
+          <option value="" disabled>
+            Choose one
+          </option>
+          <option value="User">I need work done</option>
+          <option value="Company">I'm a company</option>
+        </Field>
+        {failed && <Alert>We couldn't finish your account. Try again.</Alert>}
+        <button type="submit" className={primaryButton}>
+          Create account
         </button>
-      </div>
-    </form>
+      </form>
+    </div>
   );
 }
 export default GoogleRegisterPage;

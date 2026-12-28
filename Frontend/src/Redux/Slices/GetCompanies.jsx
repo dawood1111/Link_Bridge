@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 export const FetchData = createAsyncThunk("FetchAllComapanies", async () => {
   const Response = await fetch(
-    "https://localhost:5194/api/AboutUser/GetAllCompanies",
+    "http://localhost:5194/api/AboutUser/GetAllCompanies",
     {
       method: "GET",
       headers: {
@@ -14,8 +14,7 @@ export const FetchData = createAsyncThunk("FetchAllComapanies", async () => {
   );
   const data = await Response.json();
   if (!Response.ok) {
-    const Error = await Response.json();
-    return Error;
+    throw new Error("Failed to fetch companies");
   }
   return data;
 });

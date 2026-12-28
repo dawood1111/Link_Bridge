@@ -13,7 +13,6 @@ import LandingPage from "./Pages/LandingPage.jsx";
 import { CompanySetup } from "./Pages/ComapnySetup.jsx";
 import { HomePages } from "./Pages/HomePages.jsx";
 import Projects from "./Pages/ProjectSection.jsx";
-import "semantic-ui-css/semantic.min.css";
 import { QuotationPage } from "../src/Component/HomePage/QuotationForm.jsx";
 import { TestPage } from "./Pages/TestPage.jsx";
 import NotificationSection from "./Component/HomePage/NotificationsSection.jsx";

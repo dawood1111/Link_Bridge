@@ -24,6 +24,7 @@ import { useFormik } from "formik";
 import { set } from "date-fns";
 import { NotificationData } from "../../Redux/Slices/NotificationSlice";
 import { ConfirmModal } from "../ConfirmModal";
+import { primaryButton } from "../ui";
 import {
   clearDraft,
   formatAmount,
@@ -163,13 +164,13 @@ export function QuotationPage() {
   };
 
   return (
-    <div className="flex justify-center min-h-screen bg-gray-100 sm:px-4 sm:py-6 font-[Poppins,sans-serif]">
+    <div className="flex justify-center min-h-screen bg-mist sm:px-4 sm:py-6">
       <form action="" onSubmit={handleSubmit} className="w-full max-w-5xl">
-        <div className="bg-white shadow-sm flex flex-col rounded-sm">
+        <div className="bg-white flex flex-col sm:rounded-xl">
           {/* HEADER SECTION */}
           <div className="px-5 sm:px-8 pt-7 bg-white border-none flex justify-between items-end">
             <div>
-              <h1 className="text-3xl! font-semibold! text-[#0c2b78]! m-0!">
+              <h1 className="text-3xl! font-semibold! text-ink! m-0!">
                 Quotation
               </h1>
               <p className="text-gray-600 mt-1">
@@ -182,13 +183,13 @@ export function QuotationPage() {
           </div>
 
           {draft && !dirty && (
-            <div className="mx-5 sm:mx-8 mt-5 p-4 bg-orange-100 rounded-sm flex flex-wrap items-center justify-between gap-3">
+            <div className="mx-5 sm:mx-8 mt-5 p-4 bg-[#FFF3D6] rounded-lg flex flex-wrap items-center justify-between gap-3">
               <p className="m-0!">You have an unfinished draft of this quotation.</p>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={RestoreDraft}
-                  className="px-4 py-2 bg-[#0c2b78] text-white rounded-sm font-medium cursor-pointer"
+                  className="px-4 py-2 bg-brand text-white rounded-lg font-medium cursor-pointer"
                 >
                   Continue draft
                 </button>
@@ -198,7 +199,7 @@ export function QuotationPage() {
                     clearDraft(projectId);
                     setDraft(null);
                   }}
-                  className="px-4 py-2 border border-slate-500 rounded-sm font-medium cursor-pointer"
+                  className="px-4 py-2 border border-slate-500 rounded-lg font-medium cursor-pointer"
                 >
                   Delete it
                 </button>
@@ -212,14 +213,14 @@ export function QuotationPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Left Column: Your Company */}
               <div className="space-y-4">
-                <p className="flex items-center gap-2  text-[#0c2b78]  font-semibold">
+                <p className="flex items-center gap-2  text-ink  font-semibold">
                   <FaBuilding /> Your company
                 </p>
 
                 <textarea
                   name="companyHistory"
                   placeholder="Company history"
-                  className="w-full  bg-gray-100 h-36  pl-3 pr-3 pt-2 pb-2 border-none rounded-sm focus:ring-2 ring-slate-800 outline-none transition  text-sm"
+                  className="w-full  bg-mist h-36  pl-3 pr-3 pt-2 pb-2 border-none rounded-lg focus:ring-2 ring-slate-800 outline-none transition  text-sm"
                   value={values.companyHistory}
                   onChange={handleChange}
                 />
@@ -231,13 +232,13 @@ export function QuotationPage() {
               </div>
 
               <div className="space-y-4 ">
-                <p className="flex items-center gap-2  text-[#0c2b78]  font-semibold">
+                <p className="flex items-center gap-2  text-ink  font-semibold">
                   <FaGlobe /> Client and achievements
                 </p>
                 <input
                   name="clientCompany"
                   placeholder="Client company"
-                  className="w-full bg-gray-100 pl-3 pr-3 pt-2 pb-2 border-none rounded-sm focus:ring-2 ring-slate-800 outline-none transition"
+                  className="w-full bg-mist pl-3 pr-3 pt-2 pb-2 border-none rounded-lg focus:ring-2 ring-slate-800 outline-none transition"
                   value={values.clientCompany}
                   onChange={handleChange}
                 />
@@ -255,14 +256,14 @@ export function QuotationPage() {
                           name={`keyAchievements[${index}]`}
                           value={values.keyAchievements[index]}
                           placeholder="e.g. ISO 9001 Certified"
-                          className="flex-1 bg-gray-100 p-2 text-sm border-none rounded-md outline-none"
+                          className="flex-1 bg-mist p-2 text-sm border-none rounded-md outline-none"
                           onChange={handleChange}
                         />
                       </div>
                     ))}
 
                     <button
-                      className="bg-slate-200 p-2 rounded hover:bg-slate-300 transition text-slate-600 block cursor-pointer"
+                      className="bg-mist p-2 rounded hover:bg-slate-300 transition text-slate-600 block cursor-pointer"
                       type="button"
                       onClick={() => AddKeyAcheviment()}
                     >
@@ -281,14 +282,14 @@ export function QuotationPage() {
             </div>
 
             <div className="space-y-3 ">
-              <p className="flex items-center gap-2 font-semibold text-[#0c2b78]">
-                <FaFileInvoiceDollar className="bg-whit text-[#0c2b78]" />{" "}
+              <p className="flex items-center gap-2 font-semibold text-ink">
+                <FaFileInvoiceDollar className="bg-whit text-ink" />{" "}
                 Costs
               </p>
 
-              <div className="bg-white border border-slate-200 rounded-sm overflow-x-auto">
+              <div className="bg-white border border-slate-200 rounded-lg overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left border-collapse">
-                  <thead className="bg-slate-100 border-b text-sm text-[#0c2b78]">
+                  <thead className="bg-mist border-b border-line text-sm text-ink">
                     <tr>
                       <th className="px-4 py-3 text-center w-19">Item</th>
                       <th className="px-4 py-3">Description</th>
@@ -299,14 +300,14 @@ export function QuotationPage() {
                       <th className="px-4 py-3 w-10"></th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y text-sm">
+                  <tbody className="divide-y divide-line text-sm">
                     {values.financialItems.map((item, index) => (
                       <tr
                         className="hover:bg-slate-50/50 transition"
                         key={index}
                       >
                         {/* Item Number */}
-                        <td className="px-4 py-3 text-center font-mono">
+                        <td className="px-4 py-3 text-center">
                           {item.itemNo}
                         </td>
 
@@ -359,7 +360,7 @@ export function QuotationPage() {
                         </td>
 
                         {/* Price */}
-                        <td className="px-4 py-3 font-mono font-bold">
+                        <td className="px-4 py-3">
                           <input
                             name={`financialItems[${index}].unitPrice`}
                             className="w-full bg-transparent outline-none"
@@ -399,7 +400,7 @@ export function QuotationPage() {
                 </table>
                 <button
                   type="button"
-                  className="w-full py-4 text-sm font-medium text-[#0c2b78] hover:bg-slate-100 cursor-pointer transition border-t border-slate-200 flex items-center justify-center gap-2"
+                  className="w-full py-4 text-sm font-medium text-ink hover:bg-mist cursor-pointer transition border-t border-slate-200 flex items-center justify-center gap-2"
                   onClick={AddFinancialItems}
                 >
                   <FaPlus size={10} /> Add item
@@ -414,7 +415,7 @@ export function QuotationPage() {
                   name="currency"
                   value={values.currency}
                   onChange={handleChange}
-                  className="mt-1 h-11 w-full bg-gray-100 px-3 rounded-sm font-normal"
+                  className="mt-1 h-11 w-full bg-mist px-3 rounded-lg font-normal"
                 >
                   {currencies.map((code) => (
                     <option key={code}>{code}</option>
@@ -435,7 +436,7 @@ export function QuotationPage() {
                     step="any"
                     value={values[name]}
                     onChange={handleChange}
-                    className="mt-1 h-11 w-full bg-gray-100 px-3 rounded-sm font-normal"
+                    className="mt-1 h-11 w-full bg-mist px-3 rounded-lg font-normal"
                   />
                   {errors[name] && (
                     <span className="block text-red-700 text-sm font-normal">
@@ -449,12 +450,12 @@ export function QuotationPage() {
             {/* SECTION 3: TERMS & ADDITIONAL INFO */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className=" ">
-                <p className="flex items-center gap-2 font-semibold text-[#0c2b78] pb-3">
+                <p className="flex items-center gap-2 font-semibold text-ink pb-3">
                   <FaRegHandshake /> Payment and delivery
                 </p>
                 <textarea
                   placeholder="Payment terms"
-                  className="w-full bg-gray-100 p-3 mb-2 border-none rounded-sm h-24 text-sm"
+                  className="w-full bg-mist p-3 mb-2 border-none rounded-lg h-24 text-sm"
                   name="paymentTerms"
                   value={values.paymentTerms}
                   onChange={handleChange}
@@ -464,7 +465,7 @@ export function QuotationPage() {
                 )}
                 <textarea
                   placeholder="Delivery timeline"
-                  className="w-full bg-gray-100 p-3 mb-2 border-none rounded-sm h-24 text-sm "
+                  className="w-full bg-mist p-3 mb-2 border-none rounded-lg h-24 text-sm "
                   value={values.deliveryTimeline}
                   name="deliveryTimeline"
                   onChange={handleChange}
@@ -476,12 +477,12 @@ export function QuotationPage() {
                 )}
               </div>
               <div className="  ">
-                <p className="flex items-center gap-2 font-semibold text-[#0c2b78] pb-3">
+                <p className="flex items-center gap-2 font-semibold text-ink pb-3">
                   <FaRegHandshake /> Terms and notes
                 </p>
                 <textarea
                   placeholder="Terms and conditions"
-                  className="w-full bg-gray-100 p-3 mb-2 border-none rounded-sm h-24 text-sm"
+                  className="w-full bg-mist p-3 mb-2 border-none rounded-lg h-24 text-sm"
                   name="termsAndConditions"
                   value={values.termsAndConditions}
                   onChange={handleChange}
@@ -493,7 +494,7 @@ export function QuotationPage() {
                 )}
                 <textarea
                   placeholder="Notes"
-                  className="w-full bg-gray-100 p-3 mb-2 border-none rounded-sm h-24 text-sm"
+                  className="w-full bg-mist p-3 mb-2 border-none rounded-lg h-24 text-sm"
                   value={values.notes}
                   name="notes"
                   onChange={handleChange}
@@ -512,28 +513,28 @@ export function QuotationPage() {
             </p>
           )}
 
-          <div className="sm:sticky bottom-0 px-5 sm:px-8 py-4 bg-[#0c2b78] text-white flex flex-wrap gap-5 justify-between items-center rounded-b-sm">
+          <div className="sm:sticky bottom-0 px-5 sm:px-8 py-4 bg-white border-t border-line flex flex-wrap gap-5 justify-between items-center rounded-b-sm">
             <dl className="flex flex-wrap items-end gap-x-10 gap-y-3 m-0 tabular-nums">
               <div>
-                <dt className="text-sm text-white/80">Subtotal</dt>
+                <dt className="text-sm text-soft">Subtotal</dt>
                 <dd className="m-0">{formatAmount(totals.subtotal)}</dd>
               </div>
               {totals.discount > 0 && (
                 <div>
-                  <dt className="text-sm text-white/80">
+                  <dt className="text-sm text-soft">
                     Discount ({values.discountPercentage}%)
                   </dt>
                   <dd className="m-0">-{formatAmount(totals.discount)}</dd>
                 </div>
               )}
               <div>
-                <dt className="text-sm text-white/80">
+                <dt className="text-sm text-soft">
                   {values.taxLabel} ({values.taxPercentage}%)
                 </dt>
                 <dd className="m-0">{formatAmount(totals.tax)}</dd>
               </div>
               <div>
-                <dt className="text-sm text-white/80">Grand total</dt>
+                <dt className="text-sm text-soft">Grand total</dt>
                 <dd className="m-0 text-2xl font-semibold">
                   {formatAmount(totals.grandTotal)} {values.currency}
                 </dd>
@@ -541,7 +542,7 @@ export function QuotationPage() {
             </dl>
             <button
               type="submit"
-              className="bg-white text-[#0c2b78] px-7 py-3 rounded-sm font-semibold hover:bg-slate-100 transition cursor-pointer"
+              className={primaryButton}
             >
               Submit quotation
             </button>

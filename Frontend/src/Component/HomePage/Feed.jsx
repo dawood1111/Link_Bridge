@@ -1,323 +1,159 @@
-import { GetData as FetchFeed } from "../../Redux/Slices/FeedSlice";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect, useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/navigation";
-import { formatDistanceToNow } from "date-fns";
-import { FaLocationArrow, FaPhone, FaEnvelope, FaTimes } from "react-icons/fa";
-import { OpenModal } from "../../Redux/Slices/ModalSlice";
-import QuotationForm from "./QuotationForm";
-import {
-  PlaceholderParagraph,
-  PlaceholderLine,
-  PlaceholderHeader,
-  Placeholder,
-  Message,
-  MessageHeader,
-} from "semantic-ui-react";
 import { useNavigate } from "react-router-dom";
-import { FilterSys } from "../HomePage/FilterSys";
-import { Icon, Label } from "semantic-ui-react";
+import { FaTimes } from "react-icons/fa";
+import { GetData as FetchFeed } from "../../Redux/Slices/FeedSlice";
+import { Alert, Avatar, primaryButton } from "../ui";
+import { formatBudget, formatDate, imageUrl, statuses, timeAgo } from "../../utils/format";
 
-export function Feed({ data }) {
-  const timeAgo = (date) => {
-    return formatDistanceToNow(new Date(date), { addSuffix: true });
-  };
+export function Status({ value }) {
+  const status = statuses[value];
+  if (!status) return null;
+  return (
+    <span className={`px-3 py-1 rounded-md text-sm font-medium ${status.style}`}>
+      {status.label}
+    </span>
+  );
+}
 
-  const STATUS_MAP = {
-    0: {
-      text: "Pending",
-      icon: "hourglass half",
-      color: "text-amber-500",
-      loading: false,
-    },
-    1: {
-      text: "In Progress",
-      icon: "spinner",
-      color: "text-blue-500",
-      loading: true,
-    },
-    2: {
-      text: "Completed",
-      icon: "check circle",
-      color: "text-green-500",
-      loading: false,
-    },
-    3: {
-      text: "Cancelled",
-      icon: "times circle",
-      color: "text-red-500",
-      loading: false,
-    },
-  };
-
-  const [PopupOpen, SetPopupopen] = useState(false);
-  const [Items, SetItems] = useState({});
-  const [OpenViewDetails, setOpenViewDetails] = useState("");
-
-  const [OpenImage, SetOpenImage] = useState("");
-  const [preview, setPreview] = useState(false);
-  const Navigate = useNavigate();
-
-  const DispatchData = useDispatch();
-  const { isloading, rejected } = useSelector((state) => state.feed);
-
-  function PopupPost(item, opendetails) {
-    if (OpenViewDetails === opendetails) {
-      SetPopupopen(false);
-      SetItems("");
-      setOpenViewDetails("");
-    } else {
-      SetPopupopen(true);
-      SetItems(item);
-      setOpenViewDetails(opendetails);
-    }
-  }
-  const HandleImages = (img) => {
-    setPreview(true);
-    SetOpenImage(img);
-  };
-
-  useEffect(() => {
-    DispatchData(FetchFeed());
-  }, [DispatchData]);
-
-  if (rejected) {
-    return (
-      <Message negative>
-        <MessageHeader>Connection Error</MessageHeader>
-        <p>Failed to load the feed.</p>
-      </Message>
-    );
-  }
+function Project({ item, onOpenPhotos }) {
+  const navigate = useNavigate();
+  const photos = item.images ?? [];
 
   return (
-    <div className="mt-10 ">
-      <div className="flex flex-col justify-center items-center gap-6  ">
-        {data.map((item, index) => (
-          <div className="flex flex-col gap-2 w-full  ">
-            <div
-              key={item.id || index}
-              className="flex flex-col w-110 bg-white h-auto shadow-sm  rounded-xl  sm:flex-row  sm:w-full "
-            >
-              <div className="w-full  h-auto shrink-0 sm:w-110      ">
-                {isloading == true ? (
-                  <Placeholder fluid>
-                    <PlaceholderParagraph>
-                      <PlaceholderLine />
-                      <PlaceholderLine />
-                    </PlaceholderParagraph>
-                  </Placeholder>
-                ) : (
-                  <Swiper
-                    slidesPerView={1}
-                    spaceBetween={10}
-                    className="h-92 w-110 sm:w-full overflow-hidden sm:rounded-tl-xl"
-                  >
-                    {item.images?.map((img, imgIdx) => (
-                      <SwiperSlide key={imgIdx}>
-                        <img
-                          src={`http://localhost:5194${img.image}`}
-                          alt="Project"
-                          className="w-full sm:w-120 h-full object-cover sm:rounded-tl-2xl sm:rounded-bl-xl sm:h-full overflow-hidden cursor-pointer rounded-tr-xl rounded-tl-xl"
-                          onClick={() => HandleImages(img.image)}
-                        />
-                      </SwiperSlide>
-                    ))}
-                  </Swiper>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-16 border-l-5 border-[#0b006f] pl-3 flex-1">
-                {isloading == true ? (
-                  <Placeholder className="w-120 h-20   ">
-                    <PlaceholderHeader image>
-                      <PlaceholderLine length="medium" />
-                      <PlaceholderLine length="full" />
-                      <PlaceholderLine length="medium" />
-                      <PlaceholderLine length="full" />
-                      <PlaceholderLine length="medium" />
-                      <PlaceholderLine length="full" />
-                    </PlaceholderHeader>
-                    <PlaceholderParagraph>
-                      <PlaceholderLine length="full" />
-                      <PlaceholderLine length="medium" />
-                    </PlaceholderParagraph>
-                  </Placeholder>
-                ) : (
-                  <div className=" w-full  sm:w-140 flex  justify-between items-start pr-6">
-                    <div className="mt-5 flex  ">
-                      <div className="bg-amber-700 h-11 w-11 flex justify-center items-center rounded-full text-white">
-                        {item.user.userName?.[0] || "U"}
-                      </div>
-                      <div className="flex  ml-4 flex-col justify-center  ">
-                        <div>
-                          <p>{item.user.userName}</p>
-                        </div>
-                        <div>
-                          <p className="text-neutral-400 text-xs  ">
-                            {timeAgo(item.postDate)}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className=" mt-6">
-                      <p className=" bg-gray-100 text-[#0c2b78] w-30 rounded-xl stat-title text-[13px] flex justify-center pt-2 pb-2 font-bold shadow-sm border">
-                        {item.projectCategory}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                <div className="sm:w-full w-90  ">
-                  <div>
-                    <h3 className="font-bold">{item.projectTitle}</h3>
-
-                    <p className="stat-title  text-[10px] sm:text-[13px]   whitespace-normal">
-                      {item.projectDescription}
-                    </p>
-                  </div>
-                  <div className="flex gap-4 mt-8">
-                    <div className="flex flex-row text-center justify-center items-center bg-gray-100 px-6 py-1 rounded-xl sm:gap-3 gap-1 ">
-                      <label
-                        className={`stat-title text-sm ${STATUS_MAP[item.projectStatus]?.color || "text-gray-500"}`}
-                      >
-                        <Icon
-                          name={
-                            STATUS_MAP[item.projectStatus]?.icon ||
-                            "help circle"
-                          }
-                          loading={
-                            STATUS_MAP[item.projectStatus]?.loading || false
-                          }
-                        />
-                      </label>
-
-                      <span className="sm:text-[12px] text-[10px]  font-bold text-gray-700">
-                        {STATUS_MAP[item.projectStatus]?.text || "Unknown"}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-row text-center justify-center items-center bg-gray-100 px-4 py-1 rounded-xl sm:gap-3 gap-1 ">
-                      <FaPhone className="text-green-700" />
-                      <p className="sm:text-[12px] text-[10px] font-bold text-gray-700">
-                        {item.user.phoneNumber}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-row text-center justify-center items-center bg-gray-100 px-6 py-1 rounded-xl sm:gap-3 gap-1 ">
-                      <FaLocationArrow className="text-yellow-500" />
-                      <p className="sm:text-[12px] text-[10px] font-bold text-gray-700">
-                        {item.projectLocation}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Added onClick to trigger your Popup function */}
-                <div className="w-full sm:w-135 flex sm:justify-between justify-around items-center  mb-4 ">
-                  {isloading == true ? (
-                    <PlaceholderLine />
-                  ) : (
-                    <div className="flex flex-row text-center justify-center items-center bg-gray-100 px-6 py-1 rounded-xl  gap-2  ">
-                      <label htmlFor="">
-                        {<Icon name="currency" className="text-green-800" />}
-                      </label>
-                      <p className="text-[10px] sm:text-[13px]   font-bold text-gray-700">
-                        {`${item.minBudget} - ${item.maxBudget} `}
-                      </p>
-                    </div>
-                  )}
-                  <div className=" flex gap-3 ">
-                    <button
-                      onClick={() => PopupPost(item, index)}
-                      className=" sm:w-35 w-25  sm:text-[13px]  text-[10px] pt-2 pb-2 rounded-sm shadow-md   text-[#0c2b78] cursor-pointer  flex justify-center items-center sm:gap-2  bg-gray-100  "
-                    >
-                      {OpenViewDetails === index ? (
-                        <>
-                          Hide Details {""}
-                          <Icon
-                            name="arrow circle up"
-                            className="text-[#0c2b78] "
-                          />
-                        </>
-                      ) : (
-                        <>
-                          Show Details{" "}
-                          <Icon
-                            name="arrow circle down"
-                            className="text-[#0c2b78] "
-                          />
-                        </>
-                      )}
-                    </button>
-                    <button
-                      className="sm:w-35 w-25 text-[10px] sm:text-[13px] pt-2 pb-2 rounded-sm shadow-md   cursor-pointer  flex justify-center items-center gap-2  bg-gray-100 text-[#0c2b78] "
-                      onClick={() =>
-                        Navigate("/QuotationPage", { state: { item } })
-                      }
-                      key={index}
-                    >
-                      Quotation <Icon name="plus circle" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {PopupOpen && Items && OpenViewDetails === index && (
-              <div className="w-110 sm:w-full bg-white z-10 p-4 shadow-xl flex flex-col transition-all duration-300 sm:rounded-sm rounded-full ">
-                <div className="flex flex-row justify-around h-8 items-center ">
-                  <div className="flex flex-row text-center justify-center items-center bg-gray-100 px-4 py-1 rounded-xl sm:gap-3 gap-1">
-                    <label className="text-orange-800">
-                      <Icon name="calendar plus" />
-                    </label>
-                    <div className="text-gray-700 font-bold sm:text-[12px] text-[10px]">
-                      {new Date(item.startDate).toLocaleDateString()}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row  text-center justify-center items-center bg-gray-100 px-4  py-1 rounded-xl sm:gap-3 gap-1">
-                    <label className="text-green-700">
-                      <Icon name="calendar check" />
-                    </label>
-                    <div className="text-gray-700 font-bold sm:text-[12px] text-[10px]">
-                      {new Date(item.endDate).toLocaleDateString()}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row  justify-center items-center bg-gray-100 px-4 py-1 rounded-xl sm:gap-3 gap-1 ">
-                    <FaEnvelope className="text-red-700" />
-                    <p className="sm:text-[12px] text-[10px]">
-                      {item.user.email}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {preview == true && (
-        <div className="w-200 h-120 fixed top-30 z-20 flex justify-center items-center ml-20 overflow-hidden cursor-grabbing  ">
-          <button
-            className="z-40 text-white text-3xl cursor-pointer bg-gray-200 absolute top-6 right-2 rounded-full w-6 h-6 flex justify-center items-center "
-            onClick={() => setPreview(false)}
-          >
-            <FaTimes className="text-black" />
-          </button>
-          {
-            <img
-              src={`http://localhost:5194${OpenImage}`}
-              alt=""
-              className=" rounded-sm"
-            />
-          }
+    <article className="bg-white rounded-xl overflow-hidden sm:grid sm:grid-cols-[17rem_minmax(0,1fr)]">
+      {photos.length > 0 ? (
+        <button
+          type="button"
+          onClick={() => onOpenPhotos(item)}
+          aria-label={`Open photos of ${item.projectTitle}`}
+          className="relative block w-full h-52 sm:h-full -outline-offset-4"
+        >
+          <img
+            src={imageUrl(photos[0].image)}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          {photos.length > 1 && (
+            <span className="absolute left-3 bottom-3 px-3 py-1 rounded-md bg-ink text-white text-sm">
+              {photos.length} photos
+            </span>
+          )}
+        </button>
+      ) : (
+        <div className="hidden sm:flex items-center justify-center bg-line text-soft">
+          No photos
         </div>
       )}
+
+      <div className="p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-soft">
+            {item.projectCategory}, {item.projectLocation}
+          </p>
+          <Status value={item.projectStatus} />
+        </div>
+        <h2 className="mt-1 text-2xl">{item.projectTitle}</h2>
+        <p className="mt-2 text-soft max-w-prose">{item.projectDescription}</p>
+        <dl className="flex flex-wrap gap-x-10 gap-y-3 mt-5">
+          <div>
+            <dt className="text-sm text-soft">Budget</dt>
+            <dd className="font-semibold">{formatBudget(item)}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-soft">Dates</dt>
+            <dd>
+              {formatDate(item.startDate)} to {formatDate(item.endDate)}
+            </dd>
+          </div>
+        </dl>
+        <div className="flex flex-wrap items-center justify-between gap-4 mt-6">
+          <div className="flex items-center gap-3">
+            <Avatar name={item.user?.userName} />
+            <div>
+              <p className="font-medium">{item.user?.userName}</p>
+              <p className="text-sm text-soft">Posted {timeAgo(item.postDate)}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            className={primaryButton}
+            onClick={() => navigate("/QuotationPage", { state: { item } })}
+          >
+            Send a quotation
+          </button>
+        </div>
+        <details className="mt-4">
+          <summary className="cursor-pointer font-medium text-brand">
+            Contact details
+          </summary>
+          <p className="mt-2 text-soft wrap-anywhere">
+            {item.user?.phoneNumber}
+            <br />
+            {item.user?.email}
+          </p>
+        </details>
+      </div>
+    </article>
+  );
+}
+
+export function Feed({ data }) {
+  const dispatch = useDispatch();
+  const dialog = useRef(null);
+  const [open, setOpen] = useState(null);
+  const { isloading, rejected } = useSelector((state) => state.feed);
+
+  useEffect(() => {
+    dispatch(FetchFeed());
+  }, [dispatch]);
+
+  const openPhotos = (item) => {
+    setOpen(item);
+    dialog.current.showModal();
+  };
+
+  return (
+    <div className="grid gap-5 mt-6">
+      {rejected ? (
+        <Alert>
+          We couldn't load the projects. Check your connection and refresh the
+          page.
+        </Alert>
+      ) : data.length === 0 ? (
+        <p className="p-8 bg-white rounded-xl text-soft">
+          {isloading ? "Loading projects…" : "There are no projects yet. Post the first one."}
+        </p>
+      ) : (
+        data.map((item) => (
+          <Project key={item.id} item={item} onOpenPhotos={openPhotos} />
+        ))
+      )}
+
+      <dialog
+        ref={dialog}
+        aria-label="Project photos"
+        className="m-auto w-[min(60rem,calc(100%-2rem))] max-w-none p-3 rounded-xl bg-white"
+      >
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={() => dialog.current.close()}
+          className="w-11 h-11 ml-auto mb-2 rounded-lg flex items-center justify-center hover:bg-mist"
+        >
+          <FaTimes aria-hidden="true" />
+        </button>
+        <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory">
+          {open?.images.map((photo) => (
+            <img
+              key={photo.image}
+              src={imageUrl(photo.image)}
+              alt={open.projectTitle}
+              className="w-full shrink-0 snap-center max-h-[75vh] object-contain"
+            />
+          ))}
+        </div>
+      </dialog>
     </div>
   );
 }

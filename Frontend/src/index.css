@@ -1,6 +1,59 @@
+/* Semantic UI goes in its own layer, so the Tailwind classes always win over it. */
+@layer theme, base, semantic, components, utilities;
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
-@plugin "daisyui";
+@import "semantic-ui-css/semantic.min.css" layer(semantic);
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+@theme {
+  --font-sans: "Instrument Sans", sans-serif;
+  --color-ink: #13263a;
+  --color-soft: #42566b;
+  --color-brand: #1557d6;
+  --color-brand-dark: #0f3fa0;
+  --color-mist: #eef2f7;
+  --color-line: #d5dde6;
+}
+
+@layer semantic {
+  html,
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+  }
+  body {
+    color: var(--color-ink);
+    background: #fff;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4 {
+    margin: 0;
+    font-family: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  p {
+    margin: 0;
+    line-height: inherit;
+  }
+  a { color: inherit; }
+  button, input, select, textarea {
+    font-family: inherit;
+    letter-spacing: inherit;
+  }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  dialog::backdrop { background: rgb(19 38 58 / 0.55); }
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 
 @layer components {
   .ViewDetailInfoContainer {
@@ -64,15 +117,3 @@
   display: none;               /* Chrome/Safari */
 }
 
-/* The bridge on the home page draws its cable once when the page opens. */
-.bridge-cable {
-  stroke-dasharray: 1;
-  animation: drawCable 1.6s ease-out both;
-}
-@keyframes drawCable {
-  from { stroke-dashoffset: 1; }
-  to   { stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bridge-cable { animation: none; }
-}

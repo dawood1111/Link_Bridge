@@ -1,7 +1,7 @@
-import { createAsyncThunk, isRejectedWithValue } from "@reduxjs/toolkit";
+import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 
-export const GetData = createAsyncThunk("GetData", async () => {
+export const GetData = createAsyncThunk("GetData", async (_, { rejectWithValue }) => {
   try {
     // await new Promise((resolve) => setTimeout(resolve, 3000));
     const Response = await fetch(
@@ -16,12 +16,12 @@ export const GetData = createAsyncThunk("GetData", async () => {
     );
 
     if (!Response.ok) {
-      return isRejectedWithValue(data);
+      return rejectWithValue(Response.status);
     }
     const data = await Response.json();
     return await data;
   } catch (error) {
-    return isRejectedWithValue(
+    return rejectWithValue(
       error.message || "Network Error: Server is unreachable",
     );
   }

@@ -4,7 +4,8 @@ import { useDispatch } from "react-redux";
 import { useFormik } from "formik";
 import { FetchData } from "../Redux/Slices/UserSlice.jsx";
 import { SignUpSchema } from "../Schema/Schema.js";
-import { AuthLayout, Field, SubmitButton } from "../Component/AuthLayout.jsx";
+import { AuthLayout, SubmitButton } from "../Component/AuthLayout.jsx";
+import { Alert, Field } from "../Component/ui.jsx";
 
 const roles = [
   { value: "User", label: "I need work done" },
@@ -59,12 +60,12 @@ function SignUp() {
 
   return (
     <AuthLayout title="Create an account" onSubmit={handleSubmit}>
-      <fieldset className="grid grid-cols-2 gap-3 m-0! p-0! border-0!">
+      <fieldset className="grid grid-cols-2 gap-3 p-0 border-0">
         <legend className="mb-1 font-medium">What brings you here?</legend>
         {roles.map(({ value, label }) => (
           <label
             key={value}
-            className="min-h-12 px-3 flex items-center gap-2 border border-slate-400 rounded-sm cursor-pointer has-checked:border-[#0c2b78] has-checked:bg-blue-50"
+            className="min-h-12 px-3 flex items-center gap-2 border border-[#8496a9] rounded-lg cursor-pointer has-checked:border-brand has-checked:bg-[#EEF4FF]"
           >
             <input
               type="radio"
@@ -72,7 +73,7 @@ function SignUp() {
               value={value}
               checked={values.role === value}
               onChange={handleChange}
-              className="accent-[#0c2b78]"
+              className="accent-brand"
             />
             {label}
           </label>
@@ -91,16 +92,16 @@ function SignUp() {
         autoComplete="new-password"
       />
       {failed && (
-        <p role="alert" className="text-red-700 m-0!">
+        <Alert>
           We couldn't create your account. This email may already be in use.
-        </p>
+        </Alert>
       )}
       <SubmitButton busy={isSubmitting}>
         {isSubmitting ? "Creating account…" : "Create account"}
       </SubmitButton>
       <p>
         Already have an account?{" "}
-        <Link to="/SignIn" className="text-[#0c2b78]! underline">
+        <Link to="/SignIn" className="text-brand underline">
           Sign in
         </Link>
       </p>

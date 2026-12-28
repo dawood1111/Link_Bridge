@@ -7,7 +7,7 @@ import Footer from "../Component/LandingPage/Footer";
 function LandingPage(){
 
     return(
-        <div className="min-h-screen bg-white font-[Poppins,sans-serif]">
+        <div className="min-h-screen bg-white">
       <Header/>
       
        

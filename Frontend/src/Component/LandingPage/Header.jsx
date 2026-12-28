@@ -1,26 +1,27 @@
 import { Link } from "react-router-dom";
+import { primaryButton } from "../ui";
 
 function Header() {
-  const linkStyle = "text-white! hover:underline underline-offset-4 py-2";
-
+  const link = "py-2 hover:text-brand";
   return (
-    <header className="absolute inset-x-0 top-0 z-20">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
-        <Link to="/" className="font-bold text-2xl text-white!">
-          LinkBridge
+    <header className="mx-auto max-w-7xl px-5 sm:px-10 h-20 flex items-center justify-between gap-6">
+      <Link to="/" className="font-semibold text-xl">
+        LinkBridge
+      </Link>
+      <nav aria-label="Main" className="flex! items-center gap-5 sm:gap-8">
+        <a href="#solutions" className={`${link} hidden md:block`}>
+          What you get
+        </a>
+        <a href="#how-it-works" className={`${link} hidden md:block`}>
+          How it works
+        </a>
+        <Link to="/SignIn" className={link}>
+          Sign in
         </Link>
-        <nav aria-label="Main" className="flex! items-center gap-7">
-          <a href="#solutions" className={`${linkStyle} hidden md:block`}>
-            What you get
-          </a>
-          <a href="#how-it-works" className={`${linkStyle} hidden md:block`}>
-            How it works
-          </a>
-          <Link to="/SignIn" className={linkStyle}>
-            Sign in
-          </Link>
-        </nav>
-      </div>
+        <Link to="/SignUp" className={primaryButton}>
+          Post a project
+        </Link>
+      </nav>
     </header>
   );
 }
