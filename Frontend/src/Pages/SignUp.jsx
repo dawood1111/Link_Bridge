@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useFormik } from "formik";
 import { FetchData } from "../Redux/Slices/UserSlice.jsx";
@@ -15,6 +15,7 @@ const roles = [
 function SignUp() {
   const Navigate = useNavigate();
   const Dispatch = useDispatch();
+  const [searchParams] = useSearchParams();
   const [failed, setFailed] = useState(false);
 
   async function onSubmit(values) {
@@ -44,7 +45,7 @@ function SignUp() {
       email: "",
       password: "",
       phoneNumber: "",
-      role: "User",
+      role: searchParams.get("role") === "Company" ? "Company" : "User",
     },
     validationSchema: SignUpSchema,
     onSubmit,

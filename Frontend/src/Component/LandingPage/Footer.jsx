@@ -1,29 +1,57 @@
 import { Link } from "react-router-dom";
 
+const columns = [
+  {
+    title: "Explore",
+    links: [
+      { href: "#compare", label: "Compare quotations" },
+      { href: "#work", label: "Types of work" },
+      { href: "#how-it-works", label: "How it works" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { to: "/SignIn", label: "Sign in" },
+      { to: "/SignUp", label: "Post a project" },
+      { to: "/SignUp?role=Company", label: "Join as a company" },
+    ],
+  },
+];
+
 function Footer() {
+  const link = "inline-block py-1.5 text-white/85 hover:text-white hover:underline";
   return (
-    <footer className="bg-white">
-      <div className="mx-auto max-w-7xl px-5 sm:px-10 py-10 flex flex-wrap gap-6 items-center justify-between">
+    <footer className="bg-[#0B2356] text-white">
+      <div className="mx-auto max-w-7xl px-5 sm:px-10 pt-16 pb-10 grid sm:grid-cols-[2fr_1fr_1fr] gap-10">
         <div>
-          <p className="text-xl font-semibold">LinkBridge</p>
-          <p className="text-soft">
+          <p className="text-5xl sm:text-6xl font-medium tracking-[-0.05em]">
+            LinkBridge
+          </p>
+          <p className="mt-4 text-white/85">
             For construction and IT projects. © {new Date().getFullYear()}
           </p>
         </div>
-        <nav aria-label="Footer" className="flex! flex-wrap gap-x-7">
-          <a href="#solutions" className="hover:text-brand py-2">
-            What you get
-          </a>
-          <a href="#how-it-works" className="hover:text-brand py-2">
-            How it works
-          </a>
-          <Link to="/SignIn" className="hover:text-brand py-2">
-            Sign in
-          </Link>
-          <Link to="/SignUp" className="hover:text-brand py-2">
-            Create an account
-          </Link>
-        </nav>
+        {columns.map(({ title, links }) => (
+          <nav key={title} aria-label={title}>
+            <p className="font-semibold mb-2">{title}</p>
+            <ul>
+              {links.map(({ href, to, label }) => (
+                <li key={label}>
+                  {to ? (
+                    <Link to={to} className={link}>
+                      {label}
+                    </Link>
+                  ) : (
+                    <a href={href} className={link}>
+                      {label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
     </footer>
   );

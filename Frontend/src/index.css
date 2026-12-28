@@ -117,3 +117,16 @@ html { scroll-behavior: smooth; }
   display: none;               /* Chrome/Safari */
 }
 
+/* The home page photo opens once, and a chosen quotation slides in like a sheet of paper. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo > img { animation: openPhoto 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .hero-photo > div { animation: slideSheet 0.6s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .paper { animation: slideSheet 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+@keyframes openPhoto {
+  from { clip-path: inset(0 12% 40% 12% round 1rem); }
+  to   { clip-path: inset(0 0 0 0 round 1rem); }
+}
+@keyframes slideSheet {
+  from { opacity: 0; transform: translateY(28px); }
+}

@@ -1,6 +1,4 @@
-import { Link } from "react-router-dom";
-import { primaryButton } from "../ui";
-import learn from "../../Images/learn.jpg";
+import learn from "../../Images/planning.webp";
 
 const steps = [
   {
@@ -28,10 +26,10 @@ function HowItsWorkSection() {
           className="w-full h-72 lg:h-[520px] object-cover rounded-2xl"
         />
         <div>
-          <h2 className="text-4xl sm:text-5xl font-medium tracking-[-0.035em]">
+          <h2 className="text-4xl sm:text-6xl font-medium leading-[1.04] tracking-[-0.04em]">
             How it works
           </h2>
-          <ol className="grid gap-7 mt-9 mb-10">
+          <ol className="grid gap-7 mt-9">
             {steps.map(({ title, desc }, index) => (
               <li key={title} className="flex gap-5">
                 <span className="shrink-0 w-10 h-10 rounded-full bg-white text-brand font-semibold flex items-center justify-center">
@@ -44,9 +42,6 @@ function HowItsWorkSection() {
               </li>
             ))}
           </ol>
-          <Link to="/SignUp" className={primaryButton}>
-            Create an account
-          </Link>
         </div>
       </div>
     </section>

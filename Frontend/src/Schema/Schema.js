@@ -9,7 +9,8 @@ const SignInSchema =yup.object().shape({
 
  const SignUpSchema =yup.object().shape({
     email: yup.string().email('Invalid Email Format').required('Email is required'),
-    password: yup.string().min(6,"Password must be at least 6 characters").required('Password is required'),
+    // The same rules as the API, so the form can say what is wrong.
+    password: yup.string().min(7,"Use at least 7 characters").max(22,"Use 22 characters or fewer").matches(/[a-z]/,"Add a small letter").matches(/[A-Z]/,"Add a capital letter").matches(/[0-9]/,"Add a number").matches(/[^a-zA-Z0-9]/,"Add a symbol, such as !").required('Password is required'),
     phoneNumber:yup.string().min(10,"Phone number must be 10 digits").matches(/^[0-9]{10}$/, 'Phone number must be 10 digits').required('Phone number is required'),
     firstName:yup.string().required('First Name is required'),
     lastName:yup.string().required('Last Name is required'),

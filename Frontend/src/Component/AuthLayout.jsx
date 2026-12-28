@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
-import photo from "../Images/scott-blake-x-ghf9LjrVg-unsplash.jpg";
+import photo from "../Images/site.webp";
 import { primaryButton, quietButton } from "./ui";
 
 const googleUrl = "http://localhost:5194/api/Google/login-google";

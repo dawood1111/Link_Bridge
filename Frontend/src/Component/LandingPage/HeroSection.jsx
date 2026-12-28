@@ -1,5 +1,5 @@
 import { useState } from "react";
-import photo from "../../Images/scott-blake-x-ghf9LjrVg-unsplash.jpg";
+import photo from "../../Images/site.webp";
 import { formatAmount, getTotals } from "../../utils/quotation";
 
 // Example prices for the demo on the photo.
@@ -34,7 +34,7 @@ function HeroSection() {
         </p>
       </div>
 
-      <div className="relative mt-9">
+      <div className="hero-photo relative mt-9">
         <img
           src={photo}
           alt="Construction workers standing on a building site"

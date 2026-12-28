@@ -9,8 +9,8 @@ function Header() {
         LinkBridge
       </Link>
       <nav aria-label="Main" className="flex! items-center gap-5 sm:gap-8">
-        <a href="#solutions" className={`${link} hidden md:block`}>
-          What you get
+        <a href="#compare" className={`${link} hidden md:block`}>
+          Compare quotations
         </a>
         <a href="#how-it-works" className={`${link} hidden md:block`}>
           How it works
