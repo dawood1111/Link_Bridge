@@ -24,24 +24,15 @@ import { useFormik } from "formik";
 import { set } from "date-fns";
 import { NotificationData } from "../../Redux/Slices/NotificationSlice";
 import { ConfirmModal } from "../ConfirmModal";
+import {
+  clearDraft,
+  formatAmount,
+  getTotals,
+  loadDraft,
+  saveDraft,
+} from "../../utils/quotation";
 
-// Same steps as QuotationPDFServices.cs, so the form and the PDF show the same total.
-function getTotals(values) {
-  const subtotal = values.financialItems.reduce(
-    (sum, item) =>
-      sum + (Number(item.quantity) || 0) * (Number(item.unitPrice) || 0),
-    0,
-  );
-  const discount = subtotal * (values.discountPercentage / 100);
-  const tax = (subtotal - discount) * (values.taxPercentage / 100);
-  return { subtotal, discount, tax, grandTotal: subtotal - discount + tax };
-}
-
-const formatAmount = (amount) =>
-  amount.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+const currencies = ["USD", "JOD", "SAR", "AED", "EUR"];
 
 export function QuotationPage() {
   const location = useLocation();
@@ -70,8 +61,20 @@ export function QuotationPage() {
   const AddKeyAcheviment = () => {
     setFieldValue("keyAchievements", [...values.keyAchievements, ""]);
   };
-  const { errors, values, handleSubmit, handleChange, setFieldValue } =
-    useFormik({
+  const projectId = item?.id || null;
+  const [draft, setDraft] = useState(() => loadDraft(projectId));
+
+  const {
+    errors: allErrors,
+    values,
+    dirty,
+    submitCount,
+    handleSubmit,
+    handleChange,
+    setFieldValue,
+    setValues,
+    initialValues,
+  } = useFormik({
       initialValues: {
         quotationNumber: `QT-${Math.floor(Math.random() * 10000)}`,
         date: new Date().toISOString().split("T")[0],
@@ -100,7 +103,7 @@ export function QuotationPage() {
         notes: "",
         aboutCompaniesId: null,
         userId: item?.userId || "",
-        projectId: item?.id || null,
+        projectId,
       },
       validationSchema: QuotationFormSchema,
 
@@ -109,23 +112,42 @@ export function QuotationPage() {
       },
     });
 
+  // Errors appear after the first try to submit, not while the form is still being filled in.
+  const errors = submitCount > 0 ? allErrors : {};
   const totals = getTotals(values);
+
+  useEffect(() => {
+    if (dirty) saveDraft(projectId, values);
+  }, [dirty, projectId, values]);
+
+  const RestoreDraft = () => {
+    // The ids come from the project that is open now, not from the draft.
+    const { userId, projectId: id } = initialValues;
+    setValues({ ...draft, userId, projectId: id }, false);
+    setDraft(null);
+  };
+
+  const [failed, setFailed] = useState(false);
 
   const HandleConfirm = async () => {
     const DataForm = {
       ...values,
+      discountPercentage: Number(values.discountPercentage) || 0,
+      taxPercentage: Number(values.taxPercentage) || 0,
     };
 
     const result = await dispatch(PostData(DataForm));
-    const notificationResult = await dispatch(
-      NotificationData({
-        ReceiverId: item?.userId || "",
-        Message: "has submitted quotation for your project",
-        Type: "Quotation",
-      }),
-    );
+    setFailed(!PostData.fulfilled.match(result));
 
     if (PostData.fulfilled.match(result)) {
+      clearDraft(projectId);
+      await dispatch(
+        NotificationData({
+          ReceiverId: item?.userId || "",
+          Message: "has submitted quotation for your project",
+          Type: "Quotation",
+        }),
+      );
       Navigate("/MainPage/HomePage");
     }
   };
@@ -134,7 +156,10 @@ export function QuotationPage() {
     //splice the financial items array to remove the item at the specified index and should create copy of the array
     const UpdateFinancial = [...values.financialItems];
     UpdateFinancial.splice(index, 1);
-    setFieldValue("financialItems", UpdateFinancial);
+    setFieldValue(
+      "financialItems",
+      UpdateFinancial.map((row, i) => ({ ...row, itemNo: String(i + 1) })),
+    );
   };
 
   return (
@@ -156,6 +181,31 @@ export function QuotationPage() {
             </div>
           </div>
 
+          {draft && !dirty && (
+            <div className="mx-5 sm:mx-8 mt-5 p-4 bg-orange-100 rounded-sm flex flex-wrap items-center justify-between gap-3">
+              <p className="m-0!">You have an unfinished draft of this quotation.</p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={RestoreDraft}
+                  className="px-4 py-2 bg-[#0c2b78] text-white rounded-sm font-medium cursor-pointer"
+                >
+                  Continue draft
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearDraft(projectId);
+                    setDraft(null);
+                  }}
+                  className="px-4 py-2 border border-slate-500 rounded-sm font-medium cursor-pointer"
+                >
+                  Delete it
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* SCROLLABLE CONTENT */}
           <div className="p-5 sm:p-8 flex-1 space-y-8">
             {/* ROW 1: COMPANY & CLIENT PROFILES */}
@@ -174,7 +224,7 @@ export function QuotationPage() {
                   onChange={handleChange}
                 />
                 {errors.companyHistory && (
-                  <p className="text-red-500 text-xs">
+                  <p className="text-red-700 text-sm">
                     {errors.companyHistory}
                   </p>
                 )}
@@ -192,7 +242,7 @@ export function QuotationPage() {
                   onChange={handleChange}
                 />
                 {errors.clientCompany && (
-                  <p className="text-red-500 text-xs">{errors.clientCompany}</p>
+                  <p className="text-red-700 text-sm">{errors.clientCompany}</p>
                 )}
                 <div className="space-y-2">
                   <label className="block text-sm text-gray-600">
@@ -222,7 +272,7 @@ export function QuotationPage() {
                     </button>
                   </div>
                   {errors.keyAchievements && (
-                    <p className="text-red-500 text-xs ">
+                    <p className="text-red-700 text-sm ">
                       {errors.keyAchievements}
                     </p>
                   )}
@@ -270,7 +320,7 @@ export function QuotationPage() {
                             onChange={handleChange}
                           />
                           {errors.financialItems?.[index]?.description && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-700 text-sm">
                               {errors.financialItems?.[index]?.description}
                             </p>
                           )}
@@ -286,7 +336,7 @@ export function QuotationPage() {
                             onChange={handleChange}
                           />
                           {errors.financialItems?.[index]?.unit && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-700 text-sm">
                               {errors.financialItems?.[index]?.unit}
                             </p>
                           )}
@@ -302,7 +352,7 @@ export function QuotationPage() {
                             onChange={handleChange}
                           />
                           {errors.financialItems?.[index]?.quantity && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-700 text-sm">
                               {errors.financialItems?.[index]?.quantity}
                             </p>
                           )}
@@ -318,7 +368,7 @@ export function QuotationPage() {
                             onChange={handleChange}
                           />
                           {errors.financialItems?.[index]?.unitPrice && (
-                            <p className="text-red-500 text-xs">
+                            <p className="text-red-700 text-sm">
                               {errors.financialItems?.[index]?.unitPrice}
                             </p>
                           )}
@@ -357,6 +407,45 @@ export function QuotationPage() {
               </div>
             </div>
 
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <label className="font-medium">
+                Currency
+                <select
+                  name="currency"
+                  value={values.currency}
+                  onChange={handleChange}
+                  className="mt-1 h-11 w-full bg-gray-100 px-3 rounded-sm font-normal"
+                >
+                  {currencies.map((code) => (
+                    <option key={code}>{code}</option>
+                  ))}
+                </select>
+              </label>
+              {[
+                ["discountPercentage", "Discount (%)"],
+                ["taxPercentage", `${values.taxLabel} (%)`],
+              ].map(([name, label]) => (
+                <label key={name} className="font-medium">
+                  {label}
+                  <input
+                    name={name}
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value={values[name]}
+                    onChange={handleChange}
+                    className="mt-1 h-11 w-full bg-gray-100 px-3 rounded-sm font-normal"
+                  />
+                  {errors[name] && (
+                    <span className="block text-red-700 text-sm font-normal">
+                      {errors[name]}
+                    </span>
+                  )}
+                </label>
+              ))}
+            </div>
+
             {/* SECTION 3: TERMS & ADDITIONAL INFO */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className=" ">
@@ -371,7 +460,7 @@ export function QuotationPage() {
                   onChange={handleChange}
                 />
                 {errors.paymentTerms && (
-                  <p className="text-red-500 text-xs">{errors.paymentTerms}</p>
+                  <p className="text-red-700 text-sm">{errors.paymentTerms}</p>
                 )}
                 <textarea
                   placeholder="Delivery timeline"
@@ -381,7 +470,7 @@ export function QuotationPage() {
                   onChange={handleChange}
                 />
                 {errors.deliveryTimeline && (
-                  <p className="text-red-500 text-xs">
+                  <p className="text-red-700 text-sm">
                     {errors.deliveryTimeline}
                   </p>
                 )}
@@ -398,7 +487,7 @@ export function QuotationPage() {
                   onChange={handleChange}
                 />
                 {errors.termsAndConditions && (
-                  <p className="text-red-500 text-xs">
+                  <p className="text-red-700 text-sm">
                     {errors.termsAndConditions}
                   </p>
                 )}
@@ -410,13 +499,20 @@ export function QuotationPage() {
                   onChange={handleChange}
                 />
                 {errors.notes && (
-                  <p className="text-red-500 text-xs">{errors.notes}</p>
+                  <p className="text-red-700 text-sm">{errors.notes}</p>
                 )}
               </div>
             </div>
           </div>
 
-          <div className="px-5 sm:px-8 py-5 bg-[#0c2b78] text-white flex flex-wrap gap-5 justify-between items-center rounded-b-sm">
+          {failed && (
+            <p role="alert" className="px-5 sm:px-8 pb-4 m-0! text-red-700">
+              We couldn't send your quotation. It's saved as a draft, so you can
+              try again.
+            </p>
+          )}
+
+          <div className="sm:sticky bottom-0 px-5 sm:px-8 py-4 bg-[#0c2b78] text-white flex flex-wrap gap-5 justify-between items-center rounded-b-sm">
             <dl className="flex flex-wrap items-end gap-x-10 gap-y-3 m-0 tabular-nums">
               <div>
                 <dt className="text-sm text-white/80">Subtotal</dt>

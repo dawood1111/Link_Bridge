@@ -18,6 +18,8 @@ const SignInSchema =yup.object().shape({
 
  const QuotationFormSchema=yup.object().shape({ 
       companyHistory:yup.string().required('Company History is required'),
+      discountPercentage:yup.number().min(0,'Use a number from 0 to 100').max(100,'Use a number from 0 to 100'),
+      taxPercentage:yup.number().min(0,'Use a number from 0 to 100').max(100,'Use a number from 0 to 100'),
       clientCompany:yup.string().required('Client Company is required'),
       keyAchievements:yup.array().of(yup.string()).min(1, 'At least one Key Achievement is required'),
       financialItems:yup.array().of(yup.object().shape({

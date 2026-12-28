@@ -20,7 +20,7 @@ function HowItsWorkSection() {
     <section id="how-it-works" className="bg-[#0c2b78] text-white">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
-          <h2 className="text-3xl! sm:text-4xl! font-semibold! tracking-tight text-white! m-0!">
+          <h2 className="text-4xl! sm:text-5xl! font-bold! tracking-[-0.03em] text-white! m-0!">
             How it works
           </h2>
           <ol className="mt-8! mb-0! p-0! list-none!">

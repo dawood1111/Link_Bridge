@@ -63,3 +63,16 @@
 .hide-scrollbar::-webkit-scrollbar {
   display: none;               /* Chrome/Safari */
 }
+
+/* The bridge on the home page draws its cable once when the page opens. */
+.bridge-cable {
+  stroke-dasharray: 1;
+  animation: drawCable 1.6s ease-out both;
+}
+@keyframes drawCable {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bridge-cable { animation: none; }
+}
