@@ -25,7 +25,8 @@ const SignInSchema =yup.object().shape({
       keyAchievements:yup.array().of(yup.string()).min(1, 'At least one Key Achievement is required'),
       financialItems:yup.array().of(yup.object().shape({
         description:yup.string().required('Description is required'),
-        unitPrice:yup.number().min(0, 'Unit Price must be positive').required('Unit Price is required'),
+        quantity:yup.number().typeError('Use a number').min(0, 'Use 0 or more').required('Quantity is required'),
+        unitPrice:yup.number().typeError('Use a number').min(0, 'Unit Price must be positive').required('Unit Price is required'),
       })).min(1, 'At least one Financial Item is required'),
       termsAndConditions:yup.string().required('Terms and Conditions are required'),
       deliveryTimeline: yup.string().required('Delivery Timeline is required'),

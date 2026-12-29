@@ -1,30 +1,12 @@
-import React, { Component, useEffect } from "react";
-import { useSelector } from "react-redux";
-import {
-  CloseModal,
-  OpenConfirm,
-  CloseConfirm,
-  OpenModal,
-} from "../../Redux/Slices/ModalSlice";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import {
-  FaBuilding,
-  FaFileInvoiceDollar,
-  FaRegHandshake,
-  FaGlobe,
-  FaPlus,
-  FaTrash,
-} from "react-icons/fa";
-import { useState } from "react";
-import { PostData } from "../../Redux/Slices/PostQuotationSlice";
-import { Confirm } from "semantic-ui-react";
-import { useNavigate, useLocation } from "react-router-dom";
-import { QuotationFormSchema } from "../../Schema/Schema";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
-import { set } from "date-fns";
+import { FaPlus, FaTimes } from "react-icons/fa";
+import { OpenModal } from "../../Redux/Slices/ModalSlice";
 import { NotificationData } from "../../Redux/Slices/NotificationSlice";
-import { ConfirmModal } from "../ConfirmModal";
-import { primaryButton } from "../ui";
+import { PostData } from "../../Redux/Slices/PostQuotationSlice";
+import { QuotationFormSchema } from "../../Schema/Schema";
 import {
   clearDraft,
   formatAmount,
@@ -32,6 +14,9 @@ import {
   loadDraft,
   saveDraft,
 } from "../../utils/quotation";
+import { ConfirmModal } from "../ConfirmModal";
+import { QuotationPaper } from "../QuotationPaper";
+import { Alert, Field, primaryButton, quietButton } from "../ui";
 
 const currencies = ["USD", "JOD", "SAR", "AED", "EUR"];
 
@@ -41,13 +26,7 @@ export function QuotationPage() {
 
   const dispatch = useDispatch();
 
-  const ModalState = useSelector((state) => state.modal || {});
-
   const Navigate = useNavigate();
-  const OnSubmit = () => {
-    setShowConfirm(true);
-  };
-
   const AddFinancialItems = () => {
     const newItem = {
       itemNo: (values.financialItems.length + 1).toString(),
@@ -130,6 +109,13 @@ export function QuotationPage() {
 
   const [failed, setFailed] = useState(false);
 
+  const field = (name) => ({
+    name,
+    value: values[name],
+    onChange: handleChange,
+    error: errors[name],
+  });
+
   const HandleConfirm = async () => {
     const DataForm = {
       ...values,
@@ -164,33 +150,38 @@ export function QuotationPage() {
   };
 
   return (
-    <div className="flex justify-center min-h-screen bg-mist sm:px-4 sm:py-6">
-      <form action="" onSubmit={handleSubmit} className="w-full max-w-5xl">
-        <div className="bg-white flex flex-col sm:rounded-xl">
-          {/* HEADER SECTION */}
-          <div className="px-5 sm:px-8 pt-7 bg-white border-none flex justify-between items-end">
-            <div>
-              <h1 className="text-3xl! font-semibold! text-ink! m-0!">
-                Quotation
-              </h1>
-              <p className="text-gray-600 mt-1">
-                {values.quotationNumber}, {values.date}
-              </p>
-            </div>
-            <div className="text-right space-y-1">
-              <div className="flex items-center gap-2 justify-end text-sm"></div>
-            </div>
+    <div className="min-h-screen bg-mist">
+      <header className="bg-white border-b border-line">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8 h-18 flex items-center justify-between">
+          <Link to="/MainPage/HomePage" className="font-semibold text-xl">
+            LinkBridge
+          </Link>
+          <Link to="/MainPage/HomePage" className={quietButton}>
+            Back to projects
+          </Link>
+        </div>
+      </header>
+
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="mx-auto max-w-7xl px-4 sm:px-8 py-8 grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-8 items-start"
+      >
+        <div className="grid gap-5">
+          <div>
+            <h1 className="text-3xl">Write a quotation</h1>
+            <p className="mt-1 text-soft">
+              {item?.projectTitle
+                ? `For ${item.projectTitle}. Your draft is saved in this browser.`
+                : "Your draft is saved in this browser."}
+            </p>
           </div>
 
           {draft && !dirty && (
-            <div className="mx-5 sm:mx-8 mt-5 p-4 bg-[#FFF3D6] rounded-lg flex flex-wrap items-center justify-between gap-3">
-              <p className="m-0!">You have an unfinished draft of this quotation.</p>
+            <div className="p-4 bg-[#FFF3D6] rounded-xl flex flex-wrap items-center justify-between gap-3">
+              <p>You have an unfinished draft of this quotation.</p>
               <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={RestoreDraft}
-                  className="px-4 py-2 bg-brand text-white rounded-lg font-medium cursor-pointer"
-                >
+                <button type="button" onClick={RestoreDraft} className={primaryButton}>
                   Continue draft
                 </button>
                 <button
@@ -199,7 +190,7 @@ export function QuotationPage() {
                     clearDraft(projectId);
                     setDraft(null);
                   }}
-                  className="px-4 py-2 border border-slate-500 rounded-lg font-medium cursor-pointer"
+                  className={quietButton}
                 >
                   Delete it
                 </button>
@@ -207,355 +198,127 @@ export function QuotationPage() {
             </div>
           )}
 
-          {/* SCROLLABLE CONTENT */}
-          <div className="p-5 sm:p-8 flex-1 space-y-8">
-            {/* ROW 1: COMPANY & CLIENT PROFILES */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Left Column: Your Company */}
-              <div className="space-y-4">
-                <p className="flex items-center gap-2  text-ink  font-semibold">
-                  <FaBuilding /> Your company
-                </p>
-
-                <textarea
-                  name="companyHistory"
-                  placeholder="Company history"
-                  className="w-full  bg-mist h-36  pl-3 pr-3 pt-2 pb-2 border-none rounded-lg focus:ring-2 ring-slate-800 outline-none transition  text-sm"
-                  value={values.companyHistory}
-                  onChange={handleChange}
-                />
-                {errors.companyHistory && (
-                  <p className="text-red-700 text-sm">
-                    {errors.companyHistory}
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-4 ">
-                <p className="flex items-center gap-2  text-ink  font-semibold">
-                  <FaGlobe /> Client and achievements
-                </p>
-                <input
-                  name="clientCompany"
-                  placeholder="Client company"
-                  className="w-full bg-mist pl-3 pr-3 pt-2 pb-2 border-none rounded-lg focus:ring-2 ring-slate-800 outline-none transition"
-                  value={values.clientCompany}
-                  onChange={handleChange}
-                />
-                {errors.clientCompany && (
-                  <p className="text-red-700 text-sm">{errors.clientCompany}</p>
-                )}
-                <div className="space-y-2">
-                  <label className="block text-sm text-gray-600">
-                    Key achievements
-                  </label>
-                  <div className="flex flex-col items-start gap-2">
-                    {values.keyAchievements.map((achievement, index) => (
-                      <div key={index} className="flex items-center gap-2 w-full">
-                        <input
-                          name={`keyAchievements[${index}]`}
-                          value={values.keyAchievements[index]}
-                          placeholder="e.g. ISO 9001 Certified"
-                          className="flex-1 bg-mist p-2 text-sm border-none rounded-md outline-none"
-                          onChange={handleChange}
-                        />
-                      </div>
-                    ))}
-
-                    <button
-                      className="bg-mist p-2 rounded hover:bg-slate-300 transition text-slate-600 block cursor-pointer"
-                      type="button"
-                      onClick={() => AddKeyAcheviment()}
-                    >
-                      <span className="flex items-center gap-2 text-sm">
-                        <FaPlus size={10} /> Add achievement
-                      </span>
-                    </button>
-                  </div>
-                  {errors.keyAchievements && (
-                    <p className="text-red-700 text-sm ">
-                      {errors.keyAchievements}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-3 ">
-              <p className="flex items-center gap-2 font-semibold text-ink">
-                <FaFileInvoiceDollar className="bg-whit text-ink" />{" "}
-                Costs
-              </p>
-
-              <div className="bg-white border border-slate-200 rounded-lg overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left border-collapse">
-                  <thead className="bg-mist border-b border-line text-sm text-ink">
-                    <tr>
-                      <th className="px-4 py-3 text-center w-19">Item</th>
-                      <th className="px-4 py-3">Description</th>
-                      <th className="px-4 py-3 w-24">Unit</th>
-                      <th className="px-4 py-3 w-24 text-center">Qty</th>
-                      <th className="px-4 py-3 w-32">Unit price</th>
-                      <th className="px-4 py-3 w-32 text-right">Total</th>
-                      <th className="px-4 py-3 w-10"></th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-line text-sm">
-                    {values.financialItems.map((item, index) => (
-                      <tr
-                        className="hover:bg-slate-50/50 transition"
-                        key={index}
-                      >
-                        {/* Item Number */}
-                        <td className="px-4 py-3 text-center">
-                          {item.itemNo}
-                        </td>
-
-                        {/* Description */}
-                        <td className="px-4 py-3">
-                          <input
-                            name={`financialItems[${index}].description`}
-                            className="w-full bg-transparent outline-none font-medium border-none"
-                            placeholder="What this item covers"
-                            value={values.financialItems[index].description}
-                            onChange={handleChange}
-                          />
-                          {errors.financialItems?.[index]?.description && (
-                            <p className="text-red-700 text-sm">
-                              {errors.financialItems?.[index]?.description}
-                            </p>
-                          )}
-                        </td>
-
-                        {/* Unit */}
-                        <td className="px-4 py-3">
-                          <input
-                            name={`financialItems[${index}].unit`}
-                            className="w-full bg-transparent outline-none"
-                            placeholder="e.g. M2"
-                            value={values.financialItems[index].unit}
-                            onChange={handleChange}
-                          />
-                          {errors.financialItems?.[index]?.unit && (
-                            <p className="text-red-700 text-sm">
-                              {errors.financialItems?.[index]?.unit}
-                            </p>
-                          )}
-                        </td>
-
-                        {/* Quantity */}
-                        <td className="px-4 py-3">
-                          <input
-                            name={`financialItems[${index}].quantity`}
-                            className="w-full bg-transparent outline-none text-center"
-                            placeholder="0"
-                            value={values.financialItems[index].quantity}
-                            onChange={handleChange}
-                          />
-                          {errors.financialItems?.[index]?.quantity && (
-                            <p className="text-red-700 text-sm">
-                              {errors.financialItems?.[index]?.quantity}
-                            </p>
-                          )}
-                        </td>
-
-                        {/* Price */}
-                        <td className="px-4 py-3">
-                          <input
-                            name={`financialItems[${index}].unitPrice`}
-                            className="w-full bg-transparent outline-none"
-                            placeholder="0.00"
-                            value={values.financialItems[index].unitPrice}
-                            onChange={handleChange}
-                          />
-                          {errors.financialItems?.[index]?.unitPrice && (
-                            <p className="text-red-700 text-sm">
-                              {errors.financialItems?.[index]?.unitPrice}
-                            </p>
-                          )}
-                        </td>
-
-                        {/* Line total */}
-                        <td className="px-4 py-3 text-right tabular-nums">
-                          {formatAmount(
-                            (Number(item.quantity) || 0) *
-                              (Number(item.unitPrice) || 0),
-                          )}
-                        </td>
-
-                        {/* Delete Button */}
-                        <td className="px-4 py-3">
-                          <button
-                            className="p-2 text-slate-500 hover:text-red-600 transition cursor-pointer"
-                            type="button"
-                            aria-label={`Delete item ${item.itemNo}`}
-                            onClick={() => HandleDelete(index)}
-                          >
-                            <FaTrash size={12} />
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <button
-                  type="button"
-                  className="w-full py-4 text-sm font-medium text-ink hover:bg-mist cursor-pointer transition border-t border-slate-200 flex items-center justify-center gap-2"
-                  onClick={AddFinancialItems}
-                >
-                  <FaPlus size={10} /> Add item
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <label className="font-medium">
-                Currency
-                <select
-                  name="currency"
-                  value={values.currency}
-                  onChange={handleChange}
-                  className="mt-1 h-11 w-full bg-mist px-3 rounded-lg font-normal"
-                >
-                  {currencies.map((code) => (
-                    <option key={code}>{code}</option>
-                  ))}
-                </select>
-              </label>
-              {[
-                ["discountPercentage", "Discount (%)"],
-                ["taxPercentage", `${values.taxLabel} (%)`],
-              ].map(([name, label]) => (
-                <label key={name} className="font-medium">
-                  {label}
+          <section className="p-5 sm:p-7 bg-white rounded-xl grid gap-5">
+            <h2 className="text-xl">Client and company</h2>
+            <Field {...field("clientCompany")} label="Client's company" />
+            <Field {...field("companyHistory")} as="textarea" label="About your company" />
+            <div>
+              <p className="mb-1 font-medium">Certificates and achievements</p>
+              <div className="grid gap-2">
+                {values.keyAchievements.map((achievement, index) => (
                   <input
-                    name={name}
-                    type="number"
-                    min="0"
-                    max="100"
-                    step="any"
-                    value={values[name]}
+                    key={index}
+                    name={`keyAchievements[${index}]`}
+                    aria-label={`Achievement ${index + 1}`}
+                    placeholder="e.g. ISO 9001 certified"
+                    value={achievement}
                     onChange={handleChange}
-                    className="mt-1 h-11 w-full bg-mist px-3 rounded-lg font-normal"
+                    className="w-full min-h-12 px-3 border border-[#8496a9] rounded-lg bg-white"
                   />
-                  {errors[name] && (
-                    <span className="block text-red-700 text-sm font-normal">
-                      {errors[name]}
-                    </span>
-                  )}
-                </label>
-              ))}
+                ))}
+              </div>
+              {typeof errors.keyAchievements === "string" && (
+                <p className="mt-1 text-sm text-red-700">{errors.keyAchievements}</p>
+              )}
+              <button type="button" onClick={AddKeyAcheviment} className={`${quietButton} mt-2`}>
+                <FaPlus size={11} aria-hidden="true" /> Add another
+              </button>
             </div>
+          </section>
 
-            {/* SECTION 3: TERMS & ADDITIONAL INFO */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className=" ">
-                <p className="flex items-center gap-2 font-semibold text-ink pb-3">
-                  <FaRegHandshake /> Payment and delivery
-                </p>
-                <textarea
-                  placeholder="Payment terms"
-                  className="w-full bg-mist p-3 mb-2 border-none rounded-lg h-24 text-sm"
-                  name="paymentTerms"
-                  value={values.paymentTerms}
-                  onChange={handleChange}
-                />
-                {errors.paymentTerms && (
-                  <p className="text-red-700 text-sm">{errors.paymentTerms}</p>
-                )}
-                <textarea
-                  placeholder="Delivery timeline"
-                  className="w-full bg-mist p-3 mb-2 border-none rounded-lg h-24 text-sm "
-                  value={values.deliveryTimeline}
-                  name="deliveryTimeline"
-                  onChange={handleChange}
-                />
-                {errors.deliveryTimeline && (
-                  <p className="text-red-700 text-sm">
-                    {errors.deliveryTimeline}
-                  </p>
-                )}
-              </div>
-              <div className="  ">
-                <p className="flex items-center gap-2 font-semibold text-ink pb-3">
-                  <FaRegHandshake /> Terms and notes
-                </p>
-                <textarea
-                  placeholder="Terms and conditions"
-                  className="w-full bg-mist p-3 mb-2 border-none rounded-lg h-24 text-sm"
-                  name="termsAndConditions"
-                  value={values.termsAndConditions}
-                  onChange={handleChange}
-                />
-                {errors.termsAndConditions && (
-                  <p className="text-red-700 text-sm">
-                    {errors.termsAndConditions}
-                  </p>
-                )}
-                <textarea
-                  placeholder="Notes"
-                  className="w-full bg-mist p-3 mb-2 border-none rounded-lg h-24 text-sm"
-                  value={values.notes}
-                  name="notes"
-                  onChange={handleChange}
-                />
-                {errors.notes && (
-                  <p className="text-red-700 text-sm">{errors.notes}</p>
-                )}
-              </div>
+          <section className="p-5 sm:p-7 bg-white rounded-xl">
+            <h2 className="text-xl">Costs</h2>
+            <ul className="mt-4 grid gap-6">
+              {values.financialItems.map((row, index) => {
+                const cell = (name) => ({
+                  name: `financialItems[${index}].${name}`,
+                  value: row[name],
+                  onChange: handleChange,
+                  error: errors.financialItems?.[index]?.[name],
+                });
+                return (
+                  <li key={index} className="grid grid-cols-3 gap-3 pb-6 border-b border-line">
+                    <div className="col-span-3 flex items-end gap-2">
+                      <div className="flex-1">
+                        <Field {...cell("description")} label={`Item ${index + 1}`} />
+                      </div>
+                      {values.financialItems.length > 1 && (
+                        <button
+                          type="button"
+                          aria-label={`Delete item ${index + 1}`}
+                          onClick={() => HandleDelete(index)}
+                          className="self-start mt-7 w-12 h-12 shrink-0 rounded-lg flex items-center justify-center text-soft hover:bg-red-50 hover:text-red-700"
+                        >
+                          <FaTimes aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                    <Field {...cell("quantity")} label="Quantity" type="number" min="0" step="any" />
+                    <Field {...cell("unit")} label="Unit" />
+                    <Field {...cell("unitPrice")} label="Unit price" type="number" min="0" step="any" />
+                  </li>
+                );
+              })}
+            </ul>
+            <button type="button" onClick={AddFinancialItems} className={`${quietButton} mt-4`}>
+              <FaPlus size={11} aria-hidden="true" /> Add item
+            </button>
+            <div className="grid grid-cols-3 gap-3 mt-7">
+              <Field {...field("currency")} as="select" label="Currency">
+                {currencies.map((code) => (
+                  <option key={code}>{code}</option>
+                ))}
+              </Field>
+              <Field {...field("discountPercentage")} type="number" min="0" max="100" step="any" label="Discount %" />
+              <Field {...field("taxPercentage")} type="number" min="0" max="100" step="any" label={`${values.taxLabel} %`} />
             </div>
+          </section>
+
+          <section className="p-5 sm:p-7 bg-white rounded-xl grid sm:grid-cols-2 gap-5">
+            <h2 className="sm:col-span-2 text-xl">Terms</h2>
+            <Field {...field("paymentTerms")} as="textarea" label="Payment" />
+            <Field {...field("deliveryTimeline")} as="textarea" label="Delivery time" />
+            <Field {...field("termsAndConditions")} as="textarea" label="Conditions" />
+            <Field {...field("notes")} as="textarea" label="Notes" />
+          </section>
+        </div>
+
+        <aside className="lg:sticky lg:top-6 grid gap-4" aria-label="Preview">
+          <h2 className="text-xl max-lg:mt-4">What the client will see</h2>
+          <div className="shadow-[0_16px_40px_rgb(19_38_58/0.14)] lg:max-h-[calc(100vh-13rem)] lg:overflow-y-auto">
+            <QuotationPaper
+              company="Your company"
+              subject={values.clientCompany && `For ${values.clientCompany}`}
+              reference={values.quotationNumber}
+              items={values.financialItems}
+              discountPercentage={values.discountPercentage}
+              taxPercentage={values.taxPercentage}
+              taxLabel={values.taxLabel}
+              currency={values.currency}
+              payment={values.paymentTerms}
+              delivery={values.deliveryTimeline}
+            />
           </div>
-
+          {submitCount > 0 && Object.keys(errors).length > 0 && (
+            <Alert>Some answers are missing. Check the fields marked in red.</Alert>
+          )}
           {failed && (
-            <p role="alert" className="px-5 sm:px-8 pb-4 m-0! text-red-700">
+            <Alert>
               We couldn't send your quotation. It's saved as a draft, so you can
               try again.
-            </p>
+            </Alert>
           )}
-
-          <div className="sm:sticky bottom-0 px-5 sm:px-8 py-4 bg-white border-t border-line flex flex-wrap gap-5 justify-between items-center rounded-b-sm">
-            <dl className="flex flex-wrap items-end gap-x-10 gap-y-3 m-0 tabular-nums">
-              <div>
-                <dt className="text-sm text-soft">Subtotal</dt>
-                <dd className="m-0">{formatAmount(totals.subtotal)}</dd>
-              </div>
-              {totals.discount > 0 && (
-                <div>
-                  <dt className="text-sm text-soft">
-                    Discount ({values.discountPercentage}%)
-                  </dt>
-                  <dd className="m-0">-{formatAmount(totals.discount)}</dd>
-                </div>
-              )}
-              <div>
-                <dt className="text-sm text-soft">
-                  {values.taxLabel} ({values.taxPercentage}%)
-                </dt>
-                <dd className="m-0">{formatAmount(totals.tax)}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-soft">Grand total</dt>
-                <dd className="m-0 text-2xl font-semibold">
-                  {formatAmount(totals.grandTotal)} {values.currency}
-                </dd>
-              </div>
-            </dl>
-            <button
-              type="submit"
-              className={primaryButton}
-            >
-              Submit quotation
-            </button>
-          </div>
-
-          <ConfirmModal
-            Title={"Submit quotation"}
-            Message={"The client will receive it straight away."}
-            modalName={"QuotationForm"}
-            OnConfirm={HandleConfirm}
-          />
-        </div>
+          <button type="submit" className={primaryButton}>
+            Submit quotation, {formatAmount(totals.grandTotal)} {values.currency}
+          </button>
+        </aside>
       </form>
+      <ConfirmModal
+        Title="Submit quotation"
+        Message="The client will receive it straight away."
+        modalName="QuotationForm"
+        OnConfirm={HandleConfirm}
+      />
     </div>
   );
 }

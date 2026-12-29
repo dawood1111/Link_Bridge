@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { formatAmount, getTotals } from "../../utils/quotation";
+import { QuotationPaper } from "../QuotationPaper";
 
 // Three example answers to the same project.
 const quotations = [
@@ -45,75 +46,10 @@ const sorts = {
 };
 const highest = Math.max(...quotations.map((q) => q.totals.grandTotal));
 
-// Laid out like the PDF that the app makes.
-function Paper({ quotation }) {
-  const { totals } = quotation;
-  const lines = [
-    ["Subtotal", totals.subtotal],
-    ...(totals.discount > 0
-      ? [[`Discount (${quotation.discountPercentage}%)`, -totals.discount]]
-      : []),
-    ["VAT (15%)", totals.tax],
-  ];
-  return (
-    <div
-      key={quotation.company}
-      aria-live="polite"
-      className="paper bg-white text-ink p-6 sm:p-9 rounded-sm shadow-[0_24px_60px_rgb(4_14_40/0.45)] tabular-nums"
-    >
-      <div className="flex justify-between items-start gap-4 pb-4 border-b-3 border-[#1a3c6e]">
-        <div>
-          <p className="text-xl font-semibold text-[#1a3c6e]">
-            {quotation.company}
-          </p>
-          <p className="text-soft">Network for a new office</p>
-        </div>
-        <p className="px-4 py-2 bg-[#1a3c6e] text-white font-semibold">
-          Quotation
-        </p>
-      </div>
-      <table className="w-full mt-6 text-left">
-        <thead className="text-sm text-soft">
-          <tr>
-            <th className="pb-2 font-medium">Item</th>
-            <th className="pb-2 font-medium text-right">Qty</th>
-            <th className="pb-2 font-medium text-right">Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          {quotation.financialItems.map((item) => (
-            <tr key={item.description} className="border-t border-line">
-              <td className="py-2.5">{item.description}</td>
-              <td className="py-2.5 text-right">{item.quantity}</td>
-              <td className="py-2.5 text-right">
-                {formatAmount(item.quantity * item.unitPrice)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <dl className="mt-4 pt-4 border-t border-line ml-auto sm:w-3/5">
-        {lines.map(([label, amount]) => (
-          <div key={label} className="flex justify-between py-1 text-soft">
-            <dt>{label}</dt>
-            <dd>{formatAmount(amount)}</dd>
-          </div>
-        ))}
-        <div className="flex justify-between mt-2 px-3 py-2.5 bg-[#1a3c6e] text-white font-semibold">
-          <dt>Total</dt>
-          <dd>{formatAmount(totals.grandTotal)} USD</dd>
-        </div>
-      </dl>
-      <p className="mt-6 text-sm text-soft">
-        Payment: {quotation.payment}. Delivery: {quotation.weeks} weeks.
-      </p>
-    </div>
-  );
-}
-
 function CompareSection() {
   const [sort, setSort] = useState("price");
   const [chosen, setChosen] = useState("Company B");
+  const open = quotations.find((q) => q.company === chosen);
   const sorted = [...quotations].sort(
     (a, b) => sorts[sort].value(a) - sorts[sort].value(b),
   );
@@ -182,7 +118,20 @@ function CompareSection() {
               })}
             </ul>
           </div>
-          <Paper quotation={quotations.find((q) => q.company === chosen)} />
+          <div
+            key={chosen}
+            aria-live="polite"
+            className="paper shadow-[0_24px_60px_rgb(4_14_40/0.45)]"
+          >
+            <QuotationPaper
+              company={open.company}
+              subject="Network for a new office"
+              items={open.financialItems}
+              discountPercentage={open.discountPercentage}
+              payment={open.payment}
+              delivery={`${open.weeks} weeks`}
+            />
+          </div>
         </div>
       </div>
     </section>
