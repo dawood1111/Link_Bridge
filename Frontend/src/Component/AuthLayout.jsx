@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
 import photo from "../Images/site.webp";
 import { primaryButton, quietButton } from "./ui";
@@ -7,6 +7,7 @@ const googleUrl = "http://localhost:5194/api/Google/login-google";
 
 // Shared by the sign-in and sign-up pages.
 export function AuthLayout({ title, onSubmit, children }) {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-white grid grid-cols-1 lg:grid-cols-2">
       <img
@@ -26,7 +27,10 @@ export function AuthLayout({ title, onSubmit, children }) {
           <h1 className="text-4xl font-medium tracking-[-0.03em]">{title}</h1>
           <button
             type="button"
-            onClick={() => (window.location.href = googleUrl)}
+            onClick={() => {
+              if (import.meta.env.VITE_DEMO) navigate("/MainPage/HomePage");
+              else window.location.href = googleUrl;
+            }}
             className={quietButton}
           >
             <FaGoogle /> Continue with Google

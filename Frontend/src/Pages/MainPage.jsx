@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { FaBell, FaHome, FaRegFolderOpen, FaSignOutAlt } from "react-icons/fa";
 import { CompanySearch } from "../Component/CompanySection/CompanySearch";
 import { Avatar } from "../Component/ui";
@@ -16,6 +16,7 @@ const pages = [
 
 function MainPage() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const user = useSelector((state) => state.logedUser.UserData);
   const [signOutFailed, setSignOutFailed] = useState(false);
 
@@ -32,7 +33,8 @@ function MainPage() {
       if (!response.ok) throw new Error("Logout failed");
       dispatch(ClearInfo());
       dispatch(clearSignUp());
-      window.location.replace("/SignIn");
+      if (import.meta.env.VITE_DEMO) navigate("/");
+      else window.location.replace("/SignIn");
     } catch (error) {
       console.error(error);
       setSignOutFailed(true);

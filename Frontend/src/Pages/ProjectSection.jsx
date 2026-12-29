@@ -39,14 +39,16 @@ function Quotation({ quotation, onAccept, onRefuse }) {
         </div>
       </dl>
       <div className="flex flex-wrap gap-2">
-        <a
-          href={quotation.pdFurl}
-          target="_blank"
-          rel="noreferrer"
-          className={quietButton}
-        >
-          Open PDF
-        </a>
+        {quotation.pdFurl && (
+          <a
+            href={quotation.pdFurl}
+            target="_blank"
+            rel="noreferrer"
+            className={quietButton}
+          >
+            Open PDF
+          </a>
+        )}
         <button type="button" className={quietButton} onClick={onRefuse}>
           Refuse
         </button>

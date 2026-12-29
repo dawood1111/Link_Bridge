@@ -1,6 +1,8 @@
 import { formatDistanceToNow } from "date-fns";
 
-export const imageUrl = (path) => `http://localhost:5194${path}`;
+// Pictures come from the API. In the demo they are part of the page.
+export const imageUrl = (path) =>
+  import.meta.env.VITE_DEMO ? path : `http://localhost:5194${path}`;
 export const timeAgo = (date) =>
   formatDistanceToNow(new Date(date), { addSuffix: true });
 export const formatDate = (date) =>
