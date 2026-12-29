@@ -26,7 +26,7 @@ function Project({ item, onOpenPhotos }) {
         <button
           type="button"
           onClick={() => onOpenPhotos(item)}
-          aria-label={`Open photos of ${item.projectTitle}`}
+          aria-label={`Open ${photos.length} ${photos.length === 1 ? "photo" : "photos"} of ${item.projectTitle}`}
           className="relative block w-full h-52 sm:h-full -outline-offset-4"
         >
           <img

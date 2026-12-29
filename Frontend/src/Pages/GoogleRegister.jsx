@@ -34,7 +34,7 @@ export function GoogleRegisterPage() {
   });
 
   return (
-    <div className="min-h-screen bg-mist flex items-center justify-center p-5">
+    <main className="min-h-screen bg-mist flex items-center justify-center p-5">
       <form onSubmit={handleSubmit} className="w-full max-w-md p-7 bg-white rounded-xl grid gap-5">
         <h1 className="text-3xl">Finish your account</h1>
         <Field
@@ -57,7 +57,7 @@ export function GoogleRegisterPage() {
           Create account
         </button>
       </form>
-    </div>
+    </main>
   );
 }
 export default GoogleRegisterPage;

@@ -45,7 +45,7 @@ export function CompanySetup() {
   };
 
   return (
-    <div className="min-h-screen bg-mist flex justify-center sm:p-8">
+    <main className="min-h-screen bg-mist flex justify-center sm:p-8">
       <form
         onSubmit={submit}
         className="self-center w-full max-w-2xl p-5 sm:p-9 bg-white sm:rounded-xl grid sm:grid-cols-2 gap-5"
@@ -94,7 +94,7 @@ export function CompanySetup() {
           {busy ? "Saving…" : "Save company"}
         </button>
       </form>
-    </div>
+    </main>
   );
 }
 export default CompanySetup;

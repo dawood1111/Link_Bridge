@@ -38,7 +38,7 @@ const router = createBrowserRouter([
       },
       {
         path: "Notifications",
-        element: <NotificationSection />,
+        element: <NotificationSection heading="h1" />,
       },
     ],
   },

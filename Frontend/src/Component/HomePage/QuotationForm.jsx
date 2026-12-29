@@ -162,6 +162,7 @@ export function QuotationPage() {
         </div>
       </header>
 
+      <main>
       <form
         onSubmit={handleSubmit}
         noValidate
@@ -283,7 +284,7 @@ export function QuotationPage() {
           </section>
         </div>
 
-        <aside className="lg:sticky lg:top-6 grid gap-4" aria-label="Preview">
+        <section className="lg:sticky lg:top-6 grid gap-4" aria-label="Preview">
           <h2 className="text-xl max-lg:mt-4">What the client will see</h2>
           <div className="shadow-[0_16px_40px_rgb(19_38_58/0.14)] lg:max-h-[calc(100vh-13rem)] lg:overflow-y-auto">
             <QuotationPaper
@@ -311,8 +312,9 @@ export function QuotationPage() {
           <button type="submit" className={primaryButton}>
             Submit quotation, {formatAmount(totals.grandTotal)} {values.currency}
           </button>
-        </aside>
+        </section>
       </form>
+      </main>
       <ConfirmModal
         Title="Submit quotation"
         Message="The client will receive it straight away."

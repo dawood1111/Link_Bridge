@@ -6,7 +6,8 @@ import { GetNotficationData } from "../../Redux/Slices/GetNotificationSlice";
 import { Alert, Avatar } from "../ui";
 import { timeAgo } from "../../utils/format";
 
-export function NotificationsSection() {
+// On its own page the title is the main heading (h1).
+export function NotificationsSection({ heading: Heading = "h2" }) {
   const dispatch = useDispatch();
   const [failed, setFailed] = useState(false);
   const { GetNotficationData: notifications, rejected } = useSelector(
@@ -25,7 +26,7 @@ export function NotificationsSection() {
 
   return (
     <section className="bg-white rounded-xl p-5 max-w-2xl">
-      <h2 className="text-xl">Notifications</h2>
+      <Heading className="text-xl">Notifications</Heading>
       {failed && <Alert>We couldn't delete that notification. Try again.</Alert>}
       {rejected ? (
         <p className="mt-3 text-soft">We couldn't load your notifications.</p>

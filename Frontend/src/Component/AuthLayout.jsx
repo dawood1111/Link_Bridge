@@ -14,7 +14,7 @@ export function AuthLayout({ title, onSubmit, children }) {
         alt=""
         className="hidden lg:block w-[calc(100%-1.5rem)] h-[calc(100vh-3rem)] sticky top-6 my-6 ml-6 object-cover rounded-2xl"
       />
-      <div className="flex justify-center items-center px-5 py-10">
+      <main className="flex justify-center items-center px-5 py-10">
         <form
           onSubmit={onSubmit}
           noValidate
@@ -36,7 +36,7 @@ export function AuthLayout({ title, onSubmit, children }) {
           </p>
           {children}
         </form>
-      </div>
+      </main>
     </div>
   );
 }
